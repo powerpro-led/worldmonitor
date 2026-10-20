@@ -3071,7 +3071,9 @@
     "signIn": "Sign In",
     "createAccount": "Create account",
     "settings": "Settings",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "این حساب دعوت نشده است. از مدیر بخواهید ایمیل اصلی تأییدشدهٔ حساب GitHub شما را اضافه کند، سپس دوباره وارد شوید.",
+    "signInFailed": "ورود ناموفق بود: {{reason}}"
   },
   "mcp": {
     "connectPanel": "Connect MCP",

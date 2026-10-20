@@ -3071,7 +3071,9 @@
     "signIn": "Anmelden",
     "createAccount": "Konto erstellen",
     "settings": "Einstellungen",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "Dieses Konto wurde nicht eingeladen. Bitten Sie einen Administrator, die verifizierte primäre E-Mail-Adresse Ihres GitHub-Kontos hinzuzufügen, und melden Sie sich dann erneut an.",
+    "signInFailed": "Anmeldung fehlgeschlagen: {{reason}}"
   },
   "mcp": {
     "connectPanel": "MCP verbinden",

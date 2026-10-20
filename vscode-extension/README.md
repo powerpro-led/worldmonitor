@@ -66,7 +66,8 @@ npm run build
 node scripts/worldmonitor-local.mjs install
 #    …or, if you `npm link` / install globally:  worldmonitor-local install
 
-# 3. Sign in (GitHub → Supabase; invite = membership in the allow-listed org)
+# 3. Sign in (GitHub → Supabase; invite = an admin pre-created your user by
+#    your GitHub primary verified email)
 worldmonitor-local login
 
 # 4. In VS Code: click the "WorldMonitor" status-bar item, or run
@@ -97,9 +98,12 @@ project's **Auth → URL Configuration → Redirect URLs**:
 - `http://localhost:46123/dashboard.html?embed=vscode` — the sign-in button
   inside the VS Code panel (the iframe is served from `localhost`, not the
   bare IP, and comes back to the same page with `?embed=vscode`).
-The invite gate itself is the existing `worldmonitor-org-gate` Auth Hook,
-deployed and enabled per org by org-provisioning (not by this repo) — to
-invite someone, add their GitHub account to the allow-listed org.
+Sign-up is invite-only (Supabase `enable_signup = false`): to invite someone,
+create their user in the org's Supabase project (Authentication → Users → Add
+user, auto-confirm) with the primary verified email on their GitHub account.
+Their first GitHub sign-in links to it by that email; anyone else gets
+`signup_disabled`. The panel's sign-in uses VS Code's own GitHub account, not
+the browser's. (The old `worldmonitor-org-gate` allow-list hook is retired.)
 
 ## The `worldmonitor-local` CLI
 

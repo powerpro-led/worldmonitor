@@ -3071,7 +3071,9 @@
     "signIn": "Đăng nhập",
     "createAccount": "Tạo tài khoản",
     "settings": "Cài đặt",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "Tài khoản này chưa được mời. Hãy nhờ quản trị viên thêm email chính đã xác minh của tài khoản GitHub của bạn, rồi đăng nhập lại.",
+    "signInFailed": "Đăng nhập thất bại: {{reason}}"
   },
   "mcp": {
     "connectPanel": "Kết nối MCP",

@@ -3071,7 +3071,9 @@
     "signIn": "साइन इन करें",
     "createAccount": "खाता बनाएं",
     "settings": "सेटिंग्स",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "इस खाते को आमंत्रित नहीं किया गया है। किसी व्यवस्थापक से अपने GitHub खाते का सत्यापित प्राथमिक ईमेल जोड़ने को कहें, फिर दोबारा साइन इन करें।",
+    "signInFailed": "साइन इन विफल: {{reason}}"
   },
   "mcp": {
     "connectPanel": "MCP से जुड़ें",

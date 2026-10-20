@@ -3107,7 +3107,9 @@
     "signIn": "Zaloguj się",
     "createAccount": "Utwórz konto",
     "settings": "Ustawienia",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "To konto nie zostało zaproszone. Poproś administratora o dodanie zweryfikowanego głównego adresu e-mail z Twojego konta GitHub, a następnie zaloguj się ponownie.",
+    "signInFailed": "Logowanie nie powiodło się: {{reason}}"
   },
   "mcp": {
     "connectPanel": "Połącz MCP",

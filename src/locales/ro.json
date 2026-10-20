@@ -3089,7 +3089,9 @@
     "signIn": "Conectare",
     "createAccount": "Creare cont",
     "settings": "Setări",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "Acest cont nu a fost invitat. Cereți unui administrator să adauge adresa de e-mail principală verificată a contului dvs. GitHub, apoi conectați-vă din nou.",
+    "signInFailed": "Conectarea a eșuat: {{reason}}"
   },
   "mcp": {
     "connectPanel": "Conectare MCP",

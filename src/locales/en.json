@@ -3071,7 +3071,9 @@
     "signIn": "Sign In",
     "signOut": "Sign Out",
     "createAccount": "Create account",
-    "settings": "Settings"
+    "settings": "Settings",
+    "notInvited": "This account hasn't been invited. Ask an admin to add the verified primary email on your GitHub account, then sign in again.",
+    "signInFailed": "Sign-in failed: {{reason}}"
   },
   "mcp": {
     "connectPanel": "Connect MCP",

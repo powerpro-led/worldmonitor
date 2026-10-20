@@ -5,8 +5,9 @@
  * Dodo-billing tiers. Since this fork carries no SaaS billing (decided
  * earlier in the Stage 1 plan — see docs/architecture/operator-space.md),
  * entitlements collapse to a binary check: signed in via Supabase (and thus
- * already GitHub-org-gated server-side by the `worldmonitor-org-gate` Auth
- * Hook) = full access, forever. No Convex round-trip, no tier math, no
+ * already admitted server-side: invite-only sign-up, where an admin
+ * pre-creates the user, or the retired `worldmonitor-org-gate` hook on orgs
+ * not yet switched) = full access, forever. No Convex round-trip, no tier math, no
  * expiry.
  *
  * The exported surface (EntitlementState shape, hasFeature/hasTier/isEntitled)

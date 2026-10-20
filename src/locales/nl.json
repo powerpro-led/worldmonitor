@@ -3071,7 +3071,9 @@
     "signIn": "Aanmelden",
     "createAccount": "Account aanmaken",
     "settings": "Instellingen",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "Dit account is niet uitgenodigd. Vraag een beheerder het geverifieerde primaire e-mailadres van je GitHub-account toe te voegen en log daarna opnieuw in.",
+    "signInFailed": "Inloggen mislukt: {{reason}}"
   },
   "mcp": {
     "connectPanel": "MCP Verbinden",

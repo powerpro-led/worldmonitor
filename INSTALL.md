@@ -54,7 +54,7 @@ One-time operator setup: the Supabase project must allowlist **both** sign-in re
 | `http://127.0.0.1:46124/callback`                    | the `login` CLI command's loopback flow                                                             |
 | `http://localhost:46123/dashboard.html?embed=vscode` | the sign-in button inside the VS Code panel (the iframe is served from `localhost`, not the bare IP) |
 
-Your GitHub account must be on the deployment's allow-list (or in its allow-listed org) — that is the invite.
+Sign-up is invite-only: an admin must first create your user in the deployment's Supabase project (Authentication → Users → Add user, auto-confirm) using the **primary verified email on your GitHub account**. Your first GitHub sign-in then links to that user. Any other email is refused.
 
 Then either open **`http://127.0.0.1:46123/`** in a browser, or, in VS Code, run **WorldMonitor: Open Local Dashboard**.
 
@@ -143,9 +143,10 @@ See [`SECURITY.md`](scripts/release/SECURITY.md) for what lands in `.env` and wh
 | Latest Brief says it's composing, but you have briefs in the cloud | Your briefs are only cached once this machine knows who you are: sign in with `login`, then wait for the next sync (or `restart`). |
 | Opened brief says "This link is no longer valid" | The link was issued before the local API token changed (e.g. a reinstall). Reload the dashboard and open the brief from the panel again. |
 | Extension iframe blank | Reload the VS Code window; the backend serves `dist/` over HTTP and must be up first. |
-| `login` fails after GitHub consent | Your account isn't on the allow-list / in the allow-listed org, or `127.0.0.1:46124/callback` isn't allowlisted in Supabase. |
-| Sign-in inside VS Code bounces back logged out | `http://localhost:46123/dashboard.html?embed=vscode` isn't allowlisted in Supabase (see above). |
-| Error ends "…sign-up attempt" / "…not on this deployment's allow-list" | That text comes from the `worldmonitor-org-gate` Auth Hook, not the local bundle: the first means the hook payload carried no GitHub login (a gate bug — fixed 2026-09-19; the function is owned and deployed by org-provisioning's `provision-org.yml` now, so re-run that); the second means your GitHub login isn't on `GITHUB_ALLOWED_LOGINS`. |
+| `login` fails after GitHub consent | No user was pre-created for your GitHub primary verified email (see the invite note above), or `127.0.0.1:46124/callback` isn't allowlisted in Supabase. |
+| "Signups not allowed for this instance" / "This account hasn't been invited" | GoTrue's `signup_disabled` refusal: no admin-created user matches your GitHub primary verified email. Ask an admin to add exactly that email, then sign in again. |
+| Sign-in inside VS Code bounces back logged out | `http://localhost:46123/dashboard.html?embed=vscode` isn't allowlisted in Supabase (see above). The VS Code panel signs in with **VS Code's own GitHub account** (Accounts menu), not the browser's, so that account's email is the one that must be invited. |
+| Error ends "…sign-up attempt" / "…not on this deployment's allow-list" | That text comes from the retired `worldmonitor-org-gate` Auth Hook, which only orgs not yet moved to invite-only sign-up still run. Ask the operator to move the org over (sign-ups off, hook disabled). |
 | Windows: `status` shows `task Ready` but `backend DOWN` | The task ran but node exited — check `%USERPROFILE%\.worldmonitor\local-api.log`, then `restart`. |
 | Windows: `install` says "Access is denied" (拒绝访问) | Registering with a bundle older than v2.13.1 needed admin rights (the task XML lacked `<UserId>`); upgrade. |
 | Bootstrap can't reach nodejs.org / GitHub | Use the offline vars (`WM_NODE_TARBALL` / `WM_APP_TARBALL`) or the manual `setup.sh` path. |

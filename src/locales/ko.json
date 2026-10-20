@@ -3071,7 +3071,9 @@
     "signIn": "로그인",
     "createAccount": "계정 만들기",
     "settings": "설정",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "이 계정은 초대되지 않았습니다. 관리자에게 GitHub 계정의 인증된 기본 이메일을 추가해 달라고 요청한 뒤 다시 로그인하세요.",
+    "signInFailed": "로그인 실패: {{reason}}"
   },
   "mcp": {
     "connectPanel": "MCP 연결",

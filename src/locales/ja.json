@@ -3071,7 +3071,9 @@
     "signIn": "サインイン",
     "createAccount": "アカウントを作成",
     "settings": "設定",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "このアカウントは招待されていません。管理者に GitHub アカウントの確認済みプライマリメールを追加してもらい、もう一度サインインしてください。",
+    "signInFailed": "サインインに失敗しました: {{reason}}"
   },
   "mcp": {
     "connectPanel": "MCPを接続",

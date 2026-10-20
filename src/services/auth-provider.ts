@@ -3,13 +3,14 @@
  *
  * GitHub-only sign-in (no email/password, no other OAuth providers) per the
  * Stage 1 Supabase-migration decision: this is internal tooling for one
- * operator/org, not public SaaS. Sign-up itself is additionally gated
- * server-side by the `worldmonitor-org-gate` Supabase Auth Hook (a
- * before-user-created hook checking GitHub org membership; source and deploy
- * live in org-provisioning, not this repo) — a successful
- * `signInWithOAuth` call here does NOT guarantee the session actually gets
- * created; callers must handle the "GitHub auth succeeded but org gate
- * rejected it" case (see `subscribeAuthProvider` / auth-state.ts).
+ * operator/org, not public SaaS. Who may sign in is decided server-side, not
+ * here: orgs on invite-only sign-up (Supabase `enable_signup = false`, an
+ * admin pre-creates each user by email, GitHub links by verified email)
+ * refuse unknown accounts with `error_code=signup_disabled`; orgs not yet
+ * switched over may still run the retired `worldmonitor-org-gate` hook. A
+ * successful `signInWithOAuth` call here does NOT guarantee a session gets
+ * created; a refusal comes back as an OAuth error redirect, surfaced by
+ * surfaceOAuthReturnError() below.
  *
  * Unlike Clerk, Supabase has no hosted sign-in modal or UserButton component
  * — `signInWithGithub()` is a single OAuth trigger (real browser redirect,
@@ -17,9 +18,11 @@
  * build their own avatar/sign-out affordance from `getCurrentAuthUser()`.
  *
  * No tiers post-billing-cut: `getCurrentAuthUser().plan` is always `'pro'`
- * once signed in (and thus already org-gated) — see src/services/entitlements.ts.
+ * once signed in (and thus already admitted server-side) — see src/services/entitlements.ts.
  */
 import { getSupabaseClient, getSupabaseUrl } from './supabase-client';
+import { t } from '@/services/i18n';
+import { showToast } from '@/utils/toast';
 import type { Session } from '@supabase/supabase-js';
 
 export interface AuthProviderUser {
@@ -316,6 +319,66 @@ function hasPendingOAuthResponse(): boolean {
   }
 }
 
+interface OAuthReturnError {
+  code: string | null;
+  description: string | null;
+}
+
+const OAUTH_ERROR_PARAMS = ['error', 'error_code', 'error_description'] as const;
+
+/**
+ * GoTrue's error redirect, e.g. `error_code=signup_disabled` when sign-up is
+ * invite-only and no admin pre-created this GitHub email. Field-verified on
+ * biovita 2026-10-20: it lands in BOTH the query string and the fragment, on
+ * the plain-tab and the VS Code bridge path alike, so read either.
+ */
+function readOAuthReturnError(): OAuthReturnError | null {
+  try {
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const query = new URLSearchParams(window.location.search);
+    const get = (key: string): string | null => query.get(key) ?? hash.get(key);
+    if (!get('error') && !get('error_code')) return null;
+    return { code: get('error_code'), description: get('error_description') ?? get('error') };
+  } catch {
+    return null;
+  }
+}
+
+function clearFreshSignInFlag(): void {
+  try {
+    sessionStorage.removeItem(VSCODE_FRESH_SIGNIN_KEY);
+  } catch {
+    // Storage blocked — nothing was persisted to clear.
+  }
+}
+
+/**
+ * Supabase-js consumes a refused OAuth return silently (getSession() just
+ * comes back empty), so without this the user lands signed out with no
+ * explanation. Waits for init so detectSessionInUrl has read the URL before
+ * the error params are stripped — stripping them keeps a reload, or a URL
+ * the app re-serializes, from re-showing the toast.
+ */
+async function surfaceOAuthReturnError(oauthError: OAuthReturnError): Promise<void> {
+  await initAuthProvider();
+  try {
+    const url = new URL(window.location.href);
+    const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
+    for (const key of OAUTH_ERROR_PARAMS) {
+      url.searchParams.delete(key);
+      hash.delete(key);
+    }
+    const rest = hash.toString();
+    url.hash = rest ? `#${rest}` : '';
+    history.replaceState(history.state, '', url.toString());
+  } catch {
+    // Leave the URL as-is; the toast is what matters.
+  }
+  showToast(oauthError.code === 'signup_disabled'
+    ? t('auth.notInvited')
+    : t('auth.signInFailed', { reason: oauthError.description ?? oauthError.code ?? 'unknown error' }));
+}
+
 /**
  * Schedule auth-provider init off the critical path. Unlike clerk.ts's
  * scheduleClerkLoad(), there's no ~3 MB external bundle to defer —
@@ -341,7 +404,13 @@ export function scheduleAuthProviderLoad(): void {
   // on a normal boot: this branch is only taken coming back from the
   // provider.
   if (hasPendingOAuthResponse()) {
+    const oauthError = readOAuthReturnError();
+    // A refused sign-in never reaches reconcileWithOperatorSession()'s
+    // consume path, so without this the flag outlives the attempt and marks
+    // some later, unrelated session as "just signed in".
+    if (oauthError) clearFreshSignInFlag();
     start();
+    if (oauthError) void surfaceOAuthReturnError(oauthError);
     return;
   }
   const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;

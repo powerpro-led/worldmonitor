@@ -3143,7 +3143,9 @@
     "signIn": "سجل الدخول",
     "createAccount": "إنشاء حساب",
     "settings": "الإعدادات",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "لم تتم دعوة هذا الحساب. اطلب من المسؤول إضافة البريد الإلكتروني الأساسي الموثّق في حسابك على GitHub، ثم سجّل الدخول مرة أخرى.",
+    "signInFailed": "فشل تسجيل الدخول: {{reason}}"
   },
   "mcp": {
     "connectPanel": "الاتصال بـ MCP",

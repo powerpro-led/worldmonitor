@@ -3071,7 +3071,9 @@
     "signIn": "登录",
     "createAccount": "创建账户",
     "settings": "设置",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "此账号尚未获邀请。请联系管理员添加你 GitHub 账号上已验证的主邮箱，然后重新登录。",
+    "signInFailed": "登录失败：{{reason}}"
   },
   "mcp": {
     "connectPanel": "连接 MCP",

@@ -3089,7 +3089,9 @@
     "signIn": "Entrar",
     "createAccount": "Criar conta",
     "settings": "Configurações",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "Esta conta não foi convidada. Peça a um administrador para adicionar o e-mail principal verificado da sua conta do GitHub e entre novamente.",
+    "signInFailed": "Falha ao entrar: {{reason}}"
   },
   "mcp": {
     "connectPanel": "Conectar MCP",

@@ -3071,7 +3071,9 @@
     "signIn": "Bejelentkezés",
     "createAccount": "Fiók létrehozása",
     "settings": "Beállítások",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "Ez a fiók nem kapott meghívást. Kérje meg egy rendszergazdát, hogy adja hozzá a GitHub-fiókja ellenőrzött elsődleges e-mail-címét, majd jelentkezzen be újra.",
+    "signInFailed": "A bejelentkezés sikertelen: {{reason}}"
   },
   "mcp": {
     "connectPanel": "MCP csatlakoztatása",

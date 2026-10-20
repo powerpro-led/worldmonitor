@@ -38,8 +38,9 @@ export const DEFAULT_CALLBACK_PORT = 46124;
  *   - `authUrl`   GitHub consent URL to navigate to (open it now).
  *   - `completed` resolves with the trimmed session (writeOperatorSession's
  *                 return) once the code exchange succeeds and session.json is
- *                 written; rejects on OAuth error, org-gate rejection, or the
- *                 3-minute timeout.
+ *                 written; rejects on OAuth error (with `err.code` set to
+ *                 GoTrue's `error_code`, e.g. `signup_disabled` for an email
+ *                 no admin pre-created), or the 3-minute timeout.
  *   - `cancel()`  tears the callback server down early and rejects `completed`.
  *
  * @throws if Supabase config is missing, signInWithOAuth fails, or the callback
@@ -91,6 +92,10 @@ export async function beginGithubLogin({
     if (reqUrl.pathname !== '/callback') { res.writeHead(404).end(); return; }
     const code = reqUrl.searchParams.get('code');
     const errParam = reqUrl.searchParams.get('error_description') || reqUrl.searchParams.get('error');
+    // GoTrue's machine-readable reason (e.g. `signup_disabled` when the project
+    // is invite-only and nobody pre-created this email). PKCE puts it in the
+    // query string, which is the only part of the URL this server ever sees.
+    const errCode = reqUrl.searchParams.get('error_code');
     res.writeHead(200, { 'content-type': 'text/html' });
     res.end(`<!doctype html><meta charset=utf-8><body style="font:14px system-ui;padding:3rem">
       <h2>World Monitor</h2><p>${code
@@ -98,7 +103,9 @@ export async function beginGithubLogin({
         : 'Sign-in failed — return to the settings page and try again.'}</p>`);
     finish();
     if (errParam || !code) {
-      settle.reject(new Error(errParam || 'no authorization code returned'));
+      const err = new Error(errParam || 'no authorization code returned');
+      if (errCode) err.code = errCode;
+      settle.reject(err);
       return;
     }
     try {

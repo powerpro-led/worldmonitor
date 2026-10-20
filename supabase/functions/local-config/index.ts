@@ -20,10 +20,11 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 // braces: we re-derive the user from the token below rather than trusting the
 // gateway, so a misconfigured deploy fails closed instead of leaking the token.
 //
-// WHY the ban check (see below): the `worldmonitor-org-gate` Auth Hook is a
-// before-user-created hook — it runs once, at first signup. Dropping someone
-// from the GitHub org afterwards does NOT touch their Supabase user, so a
-// broker that only checked "is this JWT valid?" would never revoke anybody and
+// WHY the ban check (see below): admission happens once, at user creation (an
+// admin pre-creating the user under invite-only sign-up, or the retired
+// `worldmonitor-org-gate` before-user-created hook on orgs not yet switched).
+// Nothing re-checks it afterwards, so a broker that only checked "is this JWT
+// valid?" would never revoke anybody and
 // P4's hourly re-fetch would be decorative. Checking liveness here is what
 // makes the re-fetch mean something: ban or delete the user in Supabase and
 // their local backend loses the Upstash token within the hour.
@@ -116,7 +117,8 @@ Deno.serve(async (req: Request): Promise<Response> => {
 	}
 
 	// Membership needs no separate check: each org has its OWN Supabase project,
-	// and the org-gate Auth Hook decides at signup who may exist in it at all.
+	// and admission at user creation (see the ban-check note above) decides
+	// who may exist in it at all.
 	// Holding a live, unbanned user in this project IS membership of this org.
 	return json({
 		upstashUrl,

@@ -4,6 +4,27 @@ All notable changes to World Monitor are documented here.
 
 ## [Unreleased]
 
+### Changed — sign-in
+
+- **Sign-up is invite-only**, replacing the `worldmonitor-org-gate`
+  GitHub allow-list hook. An admin creates each user in the org's Supabase
+  project with the primary verified email on their GitHub account. The
+  first GitHub sign-in (CLI, browser tab or VS Code panel) links to that
+  user. Docs and comments updated.
+
+### Fixed — sign-in
+
+- **A refused sign-in no longer fails silently.** In a browser tab or the
+  VS Code panel, a GitHub account nobody invited used to land back signed
+  out with no message. It now shows "This account hasn't been invited…", or
+  the provider's reason for any other OAuth error. `worldmonitor-local
+  login` prints the same invite hint in place of the old "ask to be added to
+  the GitHub org" text. The check uses the `signup_disabled` error code, not
+  the message wording.
+- **A refused VS Code sign-in no longer leaves a "just signed in" marker
+  behind.** That marker could make a later, unrelated session be treated
+  as a fresh sign-in.
+
 ## [2.13.19] - 2026-09-29
 
 ### Fixed — local mode

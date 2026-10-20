@@ -3107,7 +3107,9 @@
     "signIn": "Přihlášení",
     "createAccount": "Vytvořit účet",
     "settings": "Nastavení",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "Tento účet nebyl pozván. Požádejte správce, aby přidal ověřený primární e-mail vašeho účtu GitHub, a pak se přihlaste znovu.",
+    "signInFailed": "Přihlášení se nezdařilo: {{reason}}"
   },
   "mcp": {
     "connectPanel": "Připojit MCP",

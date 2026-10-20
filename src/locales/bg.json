@@ -3071,7 +3071,9 @@
     "signIn": "Влез",
     "createAccount": "Създай профил",
     "settings": "Настройки",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "Този акаунт не е поканен. Помолете администратор да добави потвърдения основен имейл от вашия GitHub акаунт и влезте отново.",
+    "signInFailed": "Неуспешен вход: {{reason}}"
   },
   "mcp": {
     "connectPanel": "Свързване на MCP",

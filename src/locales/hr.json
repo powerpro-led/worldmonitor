@@ -3280,7 +3280,9 @@
     "signIn": "Prijava",
     "createAccount": "Kreiraj račun",
     "settings": "Postavke",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "Ovaj račun nije pozvan. Zamolite administratora da doda potvrđenu primarnu e-poštu vašeg GitHub računa, a zatim se ponovno prijavite.",
+    "signInFailed": "Prijava nije uspjela: {{reason}}"
   },
   "mcp": {
     "connectPanel": "Poveži MCP",

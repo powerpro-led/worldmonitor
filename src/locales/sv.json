@@ -3071,7 +3071,9 @@
     "signIn": "Logga in",
     "createAccount": "Skapa konto",
     "settings": "Inställningar",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "Det här kontot har inte bjudits in. Be en administratör att lägga till den verifierade primära e-postadressen för ditt GitHub-konto och logga sedan in igen.",
+    "signInFailed": "Inloggningen misslyckades: {{reason}}"
   },
   "mcp": {
     "connectPanel": "Anslut MCP",

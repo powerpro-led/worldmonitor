@@ -14,8 +14,9 @@
  *
  *   login / logout / whoami — the operator identity. A loopback GitHub OAuth
  *     flow through this fork's existing Supabase project: GitHub consent →
- *     the `worldmonitor-org-gate` before-user-created Auth Hook (org
- *     membership IS the invite) → a Supabase session persisted to
+ *     GoTrue links to the admin-pre-created user by verified email
+ *     (invite-only sign-up; unknown emails get `signup_disabled`) → a
+ *     Supabase session persisted to
  *     ~/.worldmonitor/session.json (0600). local-sync.mjs reads it to scope
  *     the per-user `brief:` mirror; nothing new is deployed for any of this.
  *
@@ -616,9 +617,16 @@ async function cmdLogin() {
       ok(`Check that http://127.0.0.1:${callbackPort}/callback is in the Supabase`);
       ok(`project's Auth -> URL Configuration -> Redirect URLs allow-list — if the`);
       ok(`browser landed somewhere else after GitHub, that's usually why.`);
+    } else if (e.code === 'signup_disabled') {
+      // Sign-up is invite-only (enable_signup=false): an admin pre-creates
+      // each user by email in the Supabase Dashboard, and GitHub login links
+      // to that user by verified email. Match on the code, not the text.
+      ok('This World Monitor is invite-only and no account exists for your GitHub email.');
+      ok('Ask the operator to invite you: they create a user with the verified email');
+      ok('on your GitHub account, then you run `worldmonitor-local login` again.');
     } else {
-      ok('If GitHub itself succeeded, your account is likely not in the allow-listed org —');
-      ok('ask the operator for an invite (they add you to the GitHub org).');
+      ok('If GitHub itself succeeded, check with the operator that an account was');
+      ok('created for the verified email on your GitHub account.');
     }
     process.exit(1);
   }

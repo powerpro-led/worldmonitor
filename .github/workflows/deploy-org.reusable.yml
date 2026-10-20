@@ -43,12 +43,10 @@ name: Deploy Org (reusable)
 #                               now comes from `inputs.domains[0]`, not a
 #                               secret — see the "domains remap" note below.
 #   (BEFORE_USER_CREATED_HOOK_SECRET, WM_INVITE_ALLOWED_LOGINS,
-#   WM_INVITE_ALLOWED_ORG, WM_INVITE_ORG_READ_TOKEN — no longer read here;
-#   consumed by org-provisioning now. Since 2026-10-03 its deploy-org-gate.sh,
-#   run by provision-org.yml's `provision` job for EVERY org, deploys the
-#   `worldmonitor-org-gate` Auth Hook, sets its secrets and enables it. They
-#   stay in the org Environment because that step reads them. The function's
-#   source of truth is org-provisioning's supabase/functions/worldmonitor-org-gate/.)
+#   WM_INVITE_ALLOWED_ORG, WM_INVITE_ORG_READ_TOKEN — not read anywhere any
+#   more: the `worldmonitor-org-gate` Auth Hook they configured was retired
+#   2026-10-20 in favour of invite-only sign-up, and org-provisioning dropped
+#   its deploy step. Safe to delete from the org Environments.)
 #   GCP_CREDENTIALS           — service account JSON scoped to that org's GCP project.
 #   PULUMI_ACCESS_TOKEN       — Nitric's GCP provider deploys via Pulumi.
 #   WM_SESSION_SECRET         — this deploy's own session signing secret.
@@ -259,10 +257,9 @@ jobs:
             WM_UPSTASH_READONLY_TOKEN="${{ secrets.WM_UPSTASH_READONLY_TOKEN }}" \
             WM_APP_DOMAIN="${{ steps.domain.outputs.value }}"
 
-      # The sign-up gate (`worldmonitor-org-gate` Auth Hook) is NOT deployed
-      # here any more: since 2026-10-03 org-provisioning owns it, and its
-      # deploy-org-gate.sh deploys + enables it in provision-org.yml's
-      # `provision` job, which always runs before this one.
+      # No sign-up gate step: orgs are invite-only (Supabase sign-ups off,
+      # admins pre-create users), and the `worldmonitor-org-gate` Auth Hook is
+      # retired (2026-10-20). Nothing in either pipeline deploys or enables it.
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
         with:

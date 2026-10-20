@@ -3071,7 +3071,9 @@
     "signIn": "Oturum Aç",
     "createAccount": "Hesap oluştur",
     "settings": "Ayarlar",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "notInvited": "Bu hesap davet edilmedi. Bir yöneticiden GitHub hesabınızın doğrulanmış birincil e-posta adresini eklemesini isteyin, ardından yeniden oturum açın.",
+    "signInFailed": "Oturum açılamadı: {{reason}}"
   },
   "mcp": {
     "connectPanel": "MCP'yi Bağla",

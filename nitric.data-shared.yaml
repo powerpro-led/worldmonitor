@@ -1,5 +1,5 @@
 # Nitric stack file for the ONE shared centralized-seeder deploy
-# (CROSS_ORG_SHARED_DATA_PROPOSAL.md, session 3 design + pilot). Selected by
+# (backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md), session 3 design + pilot). Selected by
 # `.github/workflows/deploy-data-shared.yml` via `nitric up --stack
 # data-shared`. Non-secret companion config: deploy/shared/data-shared.yml.
 #

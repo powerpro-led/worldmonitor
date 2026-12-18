@@ -8,7 +8,7 @@
  *
  * Ported from the startPositiveEventsSeedLoop() that used to live inside
  * scripts/ais-relay.cjs (P14 Phase 2 loop-extraction pass — see
- * PLATFORM_ARCHITECTURE.md). The loop's hand-rolled `setTimeout(5_500)` between
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). The loop's hand-rolled `setTimeout(5_500)` between
  * the 6 theme queries is replaced by _gdelt-fetch.mjs's cross-process rate gate
  * (GDELT_RATE_WINDOW_MS = 5_500 — the exact same 5s+ floor, now coordinated
  * with the other GDELT-hitting seeders), which fetchGdeltJson claims per attempt

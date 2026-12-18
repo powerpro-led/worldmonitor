@@ -128,7 +128,7 @@ test('the allow-list never carries a shared write credential', () => {
   for (const k of SECRET_CONFIG_KEYS) assert.ok(CONFIG_KEYS.includes(k));
 });
 
-// ── brokered config (PLATFORM_ARCHITECTURE.md P4 / Workstream 1) ──────────
+// ── brokered config (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P4 / Workstream 1) ──────────
 
 test('brokered keys are a subset of the allow-list and exclude the bootstrap pair', () => {
   for (const k of BROKERED_CONFIG_KEYS) assert.ok(CONFIG_KEYS.includes(k), `${k} in CONFIG_KEYS`);

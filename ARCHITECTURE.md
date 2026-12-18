@@ -62,7 +62,7 @@ World Monitor is a real-time global intelligence dashboard built as a TypeScript
 
 **Source files**: `vercel.json`, `scripts/ais-relay.cjs`, `consumer-prices-core/Dockerfile`
 
-> The Cloudflare CORS Preflight Worker and the Tauri desktop app were retired from this repo (scope-down to VS Code dashboard + data pipeline, see TASKS.md); their source (`workers/api-cors-preflight/`, `src-tauri/`) is gone. The dashboard engine and cloud→local data pipeline live on as the VS Code extension's sidecar (`vscode-extension/sidecar/`).
+> The Cloudflare CORS Preflight Worker and the Tauri desktop app were retired from this repo (scope-down to VS Code dashboard + data pipeline, see backlog doc-6 (was TASKS.md)); their source (`workers/api-cors-preflight/`, `src-tauri/`) is gone. The dashboard engine and cloud→local data pipeline live on as the VS Code extension's sidecar (`vscode-extension/sidecar/`).
 
 **Cloudflare zone config (dashboard-managed, NOT in this repo):** the apex `worldmonitor.app` → `www` 301 is a Cloudflare Dynamic Redirect rule ("apex to www (exclude agent-discoverable paths)") whose exemption list is load-bearing: `/.well-known/*`, `/robots.txt`, `/security.txt`, `/mcp`, `/mcp/*`, and `/oauth/*` are served on the apex, never redirected. Dropping the `/mcp*` exemptions breaks every apex-URL MCP client; dropping `/oauth/*` re-breaks OAuth dynamic client registration — a redirected POST becomes a GET and dies with 405 (issue #4938). When editing the rule, mind expression precedence: `and` binds tighter than `or`, so a new exemption must be added as its own `or` term **inside** the `not (…)` group (appending `and not …` after the last term is a silent no-op). `mcp-live-smoke.yml` probes the MCP/OAuth members of this list (`/mcp`, `/.well-known/oauth-authorization-server`, and the OAuth endpoints it declares) every 6 hours and fails on the redirect fingerprint; the `robots.txt` / `security.txt` exemptions are crawler-facing and have no automated probe.
 
@@ -224,7 +224,7 @@ These are the primary seeders. Standalone `seed-*.mjs` scripts on Railway cron a
 
 ## 7. VS Code Extension & Local Sidecar
 
-The Tauri desktop shell (Rust app, system tray, platform keyring IPC) was retired — see TASKS.md's scope-down note. The dashboard engine and cloud→local data pipeline it hosted live on as a VS Code extension instead.
+The Tauri desktop shell (Rust app, system tray, platform keyring IPC) was retired — see backlog doc-6 (was TASKS.md)'s scope-down note. The dashboard engine and cloud→local data pipeline it hosted live on as a VS Code extension instead.
 
 ### Node.js Sidecar
 
@@ -234,7 +234,7 @@ The Tauri desktop shell (Rust app, system tray, platform keyring IPC) was retire
 
 `vscode-extension/sidecar/local-sync.mjs` (`npm run local-sync`) pulls seeded data down from the cloud deployment into the sidecar's local cache, so the VS Code dashboard can render without a live round-trip per panel.
 
-> `src/services/runtime.ts` and `src/services/tauri-bridge.ts` still carry Tauri-IPC feature-detection code (used by ~10 other files) that now has no Tauri shell to detect — harmless (the app already runs standalone in plain browsers, where this code already no-ops), but unpruned. Left alone deliberately: this is application runtime logic, out of scope for the file/config removal pass that retired `src-tauri/` — see TASKS.md.
+> `src/services/runtime.ts` and `src/services/tauri-bridge.ts` still carry Tauri-IPC feature-detection code (used by ~10 other files) that now has no Tauri shell to detect — harmless (the app already runs standalone in plain browsers, where this code already no-ops), but unpruned. Left alone deliberately: this is application runtime logic, out of scope for the file/config removal pass that retired `src-tauri/` — see backlog doc-6 (was TASKS.md).
 
 **Source files**: `vscode-extension/sidecar/local-api-server.mjs`, `vscode-extension/sidecar/local-sync.mjs`
 
@@ -251,7 +251,7 @@ VS Code ↔ Sidecar ↔ Cloud API / Upstream APIs
 
 ### Content Security Policy
 
-Two CSP sources that must stay in sync (the third, `src-tauri/tauri.conf.json`, was retired with the Tauri shell — see TASKS.md):
+Two CSP sources that must stay in sync (the third, `src-tauri/tauri.conf.json`, was retired with the Tauri shell — see backlog doc-6 (was TASKS.md)):
 
 1. `index.html` `<meta>` tag (development fallback)
 2. `vercel.json` HTTP header (production, overrides meta)
@@ -401,4 +401,4 @@ Runs before every `git push`:
 └── tests/                  Unit/integration tests (node:test)
 ```
 
-`src-tauri/` (Tauri desktop shell), `cli/` (published npm CLI), and `workers/` (Cloudflare CORS preflight worker) were retired — see TASKS.md's scope-down note.
+`src-tauri/` (Tauri desktop shell), `cli/` (published npm CLI), and `workers/` (Cloudflare CORS preflight worker) were retired — see backlog doc-6 (was TASKS.md)'s scope-down note.

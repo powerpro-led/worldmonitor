@@ -18,7 +18,7 @@ const WWW_URLS = [
 
 // NOTE: only 3 of the 5 variant subdomains (not commodity, not energy) — a
 // pre-existing scope oddity carried forward as-is rather than silently
-// "completed" during the domain sweep; see TASKS.md for the flag.
+// "completed" during the domain sweep; see backlog doc-6 (was TASKS.md) for the flag.
 const BATCHES = [
   {
     host: new URL(wwwOrigin).host,

@@ -375,7 +375,7 @@ export const RELAY_WARM_PING_PATHS = new Set<string>([
   // allowlist existed, but the path was never added here, so the warm-ping has
   // always 401'd regardless of WORLDMONITOR_RELAY_KEY (isRelayWarmPingRequest
   // rejects any path not in this set before it even checks the key). Read-only
-  // public data, same risk class as the 5 entries above -- see TASKS.md item 6
+  // public data, same risk class as the 5 entries above -- see backlog doc-6 (was TASKS.md) item 6
   // for the investigation that found this.
   '/api/news/v1/list-feed-digest',
 ]);

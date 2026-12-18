@@ -58,7 +58,7 @@ function run(cmd, args, opts = {}) {
 // HTML it serves from its own .env. Vite gives an already-set process.env var
 // (even "") priority over .env files, so this cleanly blanks them for the build
 // without touching the repo's .env. APP_DOMAIN stays baked (non-secret; only
-// cosmetic for a loopback-served dashboard) — see TASKS.md for the Phase 2
+// cosmetic for a loopback-served dashboard) — see backlog doc-6 (was TASKS.md) for the Phase 2
 // domain-neutral follow-up.
 const buildEnv = { ...process.env, VITE_SUPABASE_URL: '', VITE_SUPABASE_PUBLISHABLE_KEY: '' };
 if (skipBuild) {
@@ -265,7 +265,7 @@ copyDir('shared');
 // built frontend the backend serves over real HTTP for the extension iframe.
 //
 // settings.html is pruned here. It is the ORG-ADMIN panel (see
-// PLATFORM_ARCHITECTURE.md Workstream 6) and must not ship to operators
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 6) and must not ship to operators
 // (OQ-P4) — the per-operator LLM-key modal lives inside dashboard.html
 // instead (Workstream 3). A post-copy prune rather than a build variant
 // because there is no operator-specific Vite build to remove it from:

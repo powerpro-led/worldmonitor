@@ -1,7 +1,7 @@
 import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 
-// P14 Phase 1 (PLATFORM_ARCHITECTURE.md Workstream 5): scenario-worker.mjs
+// P14 Phase 1 (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 5): scenario-worker.mjs
 // previously had no `{ once }` support at all — runWorker() looped forever.
 // scripts/queue-worker.mjs needs a call that processes at most one dequeue
 // attempt and returns, matching seed-forecasts.mjs's

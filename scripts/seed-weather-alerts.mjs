@@ -9,7 +9,7 @@
  *
  * Notification-publishing ported from the startWeatherSeedLoop() that used to
  * live inside scripts/ais-relay.cjs (stripped as part of the P14 loop-deletion
- * pass — see PLATFORM_ARCHITECTURE.md session 61/62). Unlike ais-relay's
+ * pass — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md) session 61/62). Unlike ais-relay's
  * long-lived process, this is a one-shot cron invocation, so there is no
  * in-process Set to dedupe repeated alerts across ticks — the Redis-backed
  * SETNX dedup inside publishNotificationEvent (keyed by coalesceKey/title

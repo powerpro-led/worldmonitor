@@ -11,7 +11,7 @@
  *
  * Extracted verbatim from ais-relay.cjs when its inline Market seed loop was
  * decomposed into standalone crons (P14 Phase 2, session 63 — see
- * PLATFORM_ARCHITECTURE.md); now shared by seed-market-quotes.mjs /
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); now shared by seed-market-quotes.mjs /
  * seed-commodity-quotes.mjs / seed-crypto-quotes.mjs.
  */
 function marketAlertCoalesceKey(assetClass, identifier, direction, severity) {

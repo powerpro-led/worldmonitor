@@ -48,7 +48,7 @@ COPY scripts/shared/iso2-to-region.json ./scripts/shared/iso2-to-region.json
 COPY scripts/shared/notification-dedup.cjs ./scripts/shared/notification-dedup.cjs
 # market-hours.cjs / market-quote-refresh.cjs / closed-market-equity-maintenance.cjs
 # were required only by the relay's inline Market seed loop, decomposed into
-# standalone crons in P14 Phase 2 (session 63 — see PLATFORM_ARCHITECTURE.md).
+# standalone crons in P14 Phase 2 (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)).
 # They now ship only with scripts/seed-market-quotes.mjs et al., not this image.
 COPY scripts/_seed-utils.mjs ./scripts/_seed-utils.mjs
 # sync-domains.mjs is transitively imported by _seed-utils.mjs (the mirrored-

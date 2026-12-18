@@ -124,7 +124,7 @@ describe('closed-market seeding gates (source-textual, #4922d)', () => {
   // The relay-side equity gate (require('./shared/market-hours.cjs') +
   // isMultiMarketEquityTradingDay + the _marketSeedRun overlap guard + the
   // crypto-outside-the-gate ordering) was deleted with the whole ais-relay.cjs
-  // Market loop in P14 Phase 2 (session 63 — see PLATFORM_ARCHITECTURE.md), and
+  // Market loop in P14 Phase 2 (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)), and
   // Dockerfile.relay no longer COPYs market-hours.cjs /
   // closed-market-equity-maintenance.cjs. The gate now lives only in
   // scripts/seed-market-quotes.mjs — asserted by the block above.

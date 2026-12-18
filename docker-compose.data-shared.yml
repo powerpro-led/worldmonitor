@@ -5,7 +5,7 @@
 # Exists only to test scripts/sync-shared-results.mjs and
 # scripts/seed-comtrade-bilateral-hs4.mjs against two real, independent
 # stores locally, before any real GCP/GH-Environment deploy
-# (CROSS_ORG_SHARED_DATA_PROPOSAL.md session 3 pilot). Not part of the
+# (backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md) session 3 pilot). Not part of the
 # ordinary daily dev loop — bring it up only when testing the shared-data
 # pilot, tear it down after:
 #

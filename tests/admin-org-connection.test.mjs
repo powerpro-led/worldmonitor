@@ -1,7 +1,7 @@
 /**
  * Tests for src/services/admin-org-connection.ts — the Workstream 6
  * (admin panel) org connection + pipeline_config write path
- * (PLATFORM_ARCHITECTURE.md P5, corrected S59).
+ * (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P5, corrected S59).
  *
  * Two independent surfaces: (1) connection storage, pure localStorage
  * read/write with no network involved; (2) commitPipelineConfigValue()'s

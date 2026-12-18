@@ -65,7 +65,7 @@ describe('market quote refresh resilience', () => {
   it('wires last-good merging into the standalone market publisher', () => {
     // ais-relay.cjs's seedMarketQuotes (the second publisher this test used to
     // assert against) was removed with the whole Market loop in P14 Phase 2
-    // (session 63 — see PLATFORM_ARCHITECTURE.md). scripts/seed-market-quotes.mjs
+    // (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). scripts/seed-market-quotes.mjs
     // is now the sole publisher; its 30-min cron cadence provides the Yahoo
     // refresh bound the relay's planYahooRefresh / MARKET_YAHOO_REFRESH_INTERVAL_MS
     // used to provide inside a 5-min loop, so that knob is no longer wired.

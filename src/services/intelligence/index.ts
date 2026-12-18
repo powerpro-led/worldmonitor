@@ -37,4 +37,4 @@ export type { ThreatClassification, ThreatLevel, EventCategory } from '../threat
 // (fetchAllPositiveTopicIntelligence + the search-gdelt-documents RPC). The
 // positive-topic path had never actually worked: it queried topics that were
 // never in the seeded cache, so it always returned seed-unavailable. See
-// TASKS.md's FORTIETH-session HANDOFF.
+// backlog doc-6 (was TASKS.md)'s FORTIETH-session HANDOFF.

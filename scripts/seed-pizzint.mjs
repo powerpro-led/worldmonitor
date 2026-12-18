@@ -11,7 +11,7 @@
  * Ported verbatim (location mapping, DEFCON thresholds, GDELT tension-pair
  * shaping) from the startPizzintSeedLoop() that used to live inside
  * scripts/ais-relay.cjs — P14 Phase 2 loop-extraction pass (see
- * PLATFORM_ARCHITECTURE.md). The GDELT batch fetch stays non-fatal. No
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). The GDELT batch fetch stays non-fatal. No
  * @notification-source tag — this loop never called publishNotificationEvent.
  */
 

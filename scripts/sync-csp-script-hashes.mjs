@@ -8,7 +8,7 @@
 // <script type="application/ld+json"> blocks) changes that script's hash,
 // and it's easy to update one file, run the no-op `npm test` path, and ship
 // a CSP mismatch that only tests/deploy-config.test.mjs catches. See
-// TASKS.md's "CSP script-src hash allowlist" entry for the regression this
+// backlog doc-6 (was TASKS.md)'s "CSP script-src hash allowlist" entry for the regression this
 // tooling replaces.
 //
 // The HTML file list and hash-extraction logic here must stay in sync with

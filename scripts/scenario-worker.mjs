@@ -360,7 +360,7 @@ const JOB_ID_RE = /^scenario:\d{13}:[a-z0-9]{8}$/;
  * One dequeue attempt: claims at most one job (or finds the queue empty) and
  * fully processes it before returning. Extracted from the loop body so
  * `runWorker({ once: true })` (P14 Phase 1's queue-worker merge,
- * PLATFORM_ARCHITECTURE.md Workstream 5) can call it exactly once — every
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 5) can call it exactly once — every
  * early-exit `continue` below became a `return`, which is equivalent inside
  * a function body called once per outer-loop iteration.
  */

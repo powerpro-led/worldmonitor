@@ -18,7 +18,7 @@ const repoRoot = resolve(__dirname, '..');
 // unlike the dist-gated chunk guards in dashboard-eager-chunks.test.mjs.
 const EAGER_SERVICE_FILES = [
   // src/services/gdelt-intel.ts removed 2026-08-31 (GDELT intelligence surface
-  // cut entirely — see TASKS.md's FORTIETH-session HANDOFF).
+  // cut entirely — see backlog doc-6 (was TASKS.md)'s FORTIETH-session HANDOFF).
   'src/services/security-advisories.ts',
   'src/services/social-velocity.ts',
   'src/services/pizzint.ts',

@@ -60,7 +60,7 @@ function isDesktopOfflineMode(): boolean {
  * True for the real Tauri desktop app, the VS Code embed, AND a plain
  * browser tab pointed at the local backend (e.g. the bookmarked
  * http://127.0.0.1:46123/ INSTALL.md tells every operator to use, and
- * PLATFORM_ARCHITECTURE.md's "no Desktop launcher — CLI + browser bookmark
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md)'s "no Desktop launcher — CLI + browser bookmark
  * covers the same ground" decision made the documented primary way to use
  * this product) — every runtime backed by
  * vscode-extension/sidecar/local-api-server.mjs in LOCAL_API_MODE=tauri-

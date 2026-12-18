@@ -13,7 +13,7 @@ describe('high-risk Redis documentation guardrails', () => {
   it('UCDP writer (scripts/seed-ucdp-events.mjs) has the non-empty discovery guard', () => {
     // ais-relay.cjs's writer-side UCDP_REDIS_KEY and discovery guard
     // (ucdpDiscoverVersion) moved out with the rest of the writer loop (P14
-    // Phase 2, session 62 — see PLATFORM_ARCHITECTURE.md), leaving this the
+    // Phase 2, session 62 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)), leaving this the
     // sole UCDP Redis writer. The separate on-demand relay-reader's own
     // non-empty guard (a different pattern — still in ais-relay.cjs,
     // untouched by that move) is covered by

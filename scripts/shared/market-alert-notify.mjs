@@ -9,7 +9,7 @@
  * Ported from the three inline `publishNotificationEvent({ eventType:
  * 'market_alert' })` sites in ais-relay.cjs's seedMarketQuotes /
  * seedCommodityQuotes / seedCryptoQuotes when that Market loop was decomposed
- * into standalone crons (P14 Phase 2, session 63 — see PLATFORM_ARCHITECTURE.md).
+ * into standalone crons (P14 Phase 2, session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)).
  * All three did the identical thing — take the day's quotes, keep the ones that
  * moved past a threshold, publish the top 3 by absolute move with a hidden
  * asset-family coalesce key — differing only in the thresholds and the label.

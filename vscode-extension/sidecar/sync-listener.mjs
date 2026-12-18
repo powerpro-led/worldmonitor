@@ -473,10 +473,10 @@ function extractFrames(buffer) {
  * guessing at the stream's current tail. Older writers simply omit it.
  *
  * VERIFIED LIVE against a real Upstash endpoint (2026-08-23, via curl +
- * a real PUBLISH — see TASKS.md for the transcript), not guessed: the wire
+ * a real PUBLISH — see backlog doc-6 (was TASKS.md) for the transcript), not guessed: the wire
  * format is a plain comma-separated string, NOT JSON —
  * VERIFIED LIVE against a real Upstash endpoint (2026-08-23, via curl +
- * a real PUBLISH — see TASKS.md for the transcript), not guessed: the wire
+ * a real PUBLISH — see backlog doc-6 (was TASKS.md) for the transcript), not guessed: the wire
  * format is a plain comma-separated string, NOT JSON —
  *   `subscribe,<channel>,<subscriber count>`   (sent once, on subscribe)
  *   `message,<channel>,<the raw PUBLISH message, verbatim>`

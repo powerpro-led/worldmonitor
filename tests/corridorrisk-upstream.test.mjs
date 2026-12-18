@@ -8,7 +8,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
 const src = readFileSync(resolve(root, 'server/worldmonitor/supply-chain/v1/_corridorrisk-upstream.ts'), 'utf-8');
 // The corridor-risk fetch loop was extracted from ais-relay.cjs to this
-// standalone cron in P14 Phase 2 (session 63 — see PLATFORM_ARCHITECTURE.md).
+// standalone cron in P14 Phase 2 (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)).
 const corridorSrc = readFileSync(resolve(root, 'scripts/seed-corridor-risk.mjs'), 'utf-8');
 
 describe('CorridorRisk type exports', () => {

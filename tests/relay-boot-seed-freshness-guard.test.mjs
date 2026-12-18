@@ -180,13 +180,13 @@ test('startBootSeedLoop waits the remaining freshness window before first skippe
 // drift the meta key or interval and re-open the boot-abuse hole.
 const SEEDERS = [
   // Market (seedAllMarketData, a 9-way bundle) was removed in P14 Phase 2
-  // (session 63 — see PLATFORM_ARCHITECTURE.md). Every sub-seed now has an
+  // (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). Every sub-seed now has an
   // independent cron: seed-market-quotes.mjs (+ China index + equity gate),
   // seed-commodity-quotes.mjs, seed-sector-summary.mjs (the last piece with no
   // prior standalone), seed-crypto-sectors.mjs, and gulf/etf/crypto/
   // stablecoins/token-panels via seed-bundle-market-backup.mjs.
   // Classify was removed in P14 Phase 2 (session 64 — see
-  // PLATFORM_ARCHITECTURE.md) as a notification migration — ported to
+  // backlog doc-4 (was PLATFORM_ARCHITECTURE.md)) as a notification migration — ported to
   // scripts/seed-classify.mjs (hand-rolled, not runSeed; every 15min with a
   // 20-min Redis lock so an overrunning ~12-min run skips the next tick). The
   // rss_alert publisher, the relay* importance-score block, the threat-country
@@ -201,7 +201,7 @@ const SEEDERS = [
   // The four internal RPC warm-pings that used to be gated here (CII 8m,
   // Chokepoints 30m, CableHealth 30m, TemporalAnomalies 15m) were
   // consolidated into one standalone cron, scripts/seed-rpc-warmpings.mjs,
-  // in P14 Phase 2 (session 62 — see PLATFORM_ARCHITECTURE.md). Each RPC
+  // in P14 Phase 2 (session 62 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). Each RPC
   // handler still owns its own seed-meta key; nothing in ais-relay.cjs
   // warm-pings them any more.
   // Transit (seedChokepointTransits) is the SINGLE intended final resident of
@@ -220,7 +220,7 @@ const SEEDERS = [
   ['Transit', "'seed-meta:supply_chain:chokepoint_transits'", 'CHOKEPOINT_TRANSIT_INTERVAL_MS', 'seedChokepointTransits'],
   // TheaterPosture, ServiceStatuses, Spending, TechEvents, WB, ClimateNewsSeed,
   // ChokepointFlows, and Cyber were removed from ais-relay.cjs entirely in
-  // session 61 (PLATFORM_ARCHITECTURE.md P14 Phase 2) — each was a pure
+  // session 61 (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P14 Phase 2) — each was a pure
   // duplicate of an already-independently-scheduled scripts/seed-*.mjs (or,
   // for Cyber, fully dead code that was never invoked). UCDP and Weather were
   // deleted in the same pass and then restored (commits 629df49, 7febde9)
@@ -228,7 +228,7 @@ const SEEDERS = [
   // (conflict_escalation / severe weather alerts) that no standalone script
   // replicated at the time. Session 62 ported that notification logic into
   // scripts/seed-ucdp-events.mjs and scripts/seed-weather-alerts.mjs (see
-  // PLATFORM_ARCHITECTURE.md) and removed both loops from here for good —
+  // backlog doc-4 (was PLATFORM_ARCHITECTURE.md)) and removed both loops from here for good —
   // their countryCode/coalesceKey contracts are now asserted against those
   // files directly in tests/notification-relay-country-filter.test.mjs and
   // tests/notification-relay-coalesce-key.test.mjs.
@@ -296,7 +296,7 @@ test('every relay seed loop and warm-ping loop is routed through startBootSeedLo
     .filter((name) => name !== 'startBootSeedLoop');
 
   // As of P14 Phase 2 session 64 (Classify extracted — see
-  // PLATFORM_ARCHITECTURE.md) there may be ZERO named start*SeedLoop wrapper
+  // backlog doc-4 (was PLATFORM_ARCHITECTURE.md)) there may be ZERO named start*SeedLoop wrapper
   // functions left in ais-relay.cjs: Transit / TransitSummary call
   // startBootSeedLoop inline at the boot site (asserted individually above),
   // and every other loop has moved to a standalone scripts/seed-*.mjs. An

@@ -21,7 +21,7 @@
  * once; the import removed that risk class (2026-08-23).
  *
  * ---------------------------------------------------------------------------
- * DENYLIST, not allowlist (platform pivot, Workstream 4 / PLATFORM_ARCHITECTURE.md P6).
+ * DENYLIST, not allowlist (platform pivot, Workstream 4 / backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P6).
  *
  * This module used to export a ~55-entry SYNC_PREFIXES allowlist. Every new
  * seeded domain had to be added to it by hand, and the failure mode when
@@ -237,7 +237,7 @@ export function isAisResultsKey(key) {
 
 /**
  * ---------------------------------------------------------------------------
- * Shared-data bridge namespace (CROSS_ORG_SHARED_DATA_PROPOSAL.md, session 3
+ * Shared-data bridge namespace (backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md), session 3
  * design + pilot).
  *
  * SEPARATE CONCERN from both classifyKey() above and the AIS-results block

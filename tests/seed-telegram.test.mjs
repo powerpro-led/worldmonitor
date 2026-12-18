@@ -12,7 +12,7 @@ import {
 
 // The Telegram MTProto poll loop moved out of scripts/ais-relay.cjs into the
 // hand-rolled scripts/seed-telegram.mjs — P14 Phase 2 tail / decision P18 (see
-// PLATFORM_ARCHITECTURE.md). It stays hand-rolled (not runSeed) because its
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). It stays hand-rolled (not runSeed) because its
 // real output is a rolling window of the last N message objects merged into
 // intelligence:telegram-feed:v1 plus per-channel read cursors persisted to
 // Redis so a one-shot `--once` job dedupes across ticks. A concurrency-1 Redis

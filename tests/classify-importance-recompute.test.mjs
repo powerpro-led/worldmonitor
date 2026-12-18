@@ -5,7 +5,7 @@
  *
  * The classify publish path (this contract) lived in scripts/ais-relay.cjs until
  * P14 Phase 2, session 64, when the loop was extracted to scripts/seed-classify.mjs
- * (see PLATFORM_ARCHITECTURE.md). We verify the contract by reading the source
+ * (see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). We verify the contract by reading the source
  * and asserting the publish site calls relayComputeImportanceScore(level, …)
  * rather than reading meta.importanceScore.
  *

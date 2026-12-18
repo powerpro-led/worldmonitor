@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 // The positive-events GDELT seed loop moved out of scripts/ais-relay.cjs into
 // scripts/seed-positive-events.mjs (P14 Phase 2, session 63 — see
-// PLATFORM_ARCHITECTURE.md). These tests still guard the same invariant they
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). These tests still guard the same invariant they
 // always did: a FAILED GDELT call must never be mistaken for a successful empty
 // response, or a 429 storm silently overwrites the panel with "0 events"
 // instead of serving last-good. They now assert against the standalone script.

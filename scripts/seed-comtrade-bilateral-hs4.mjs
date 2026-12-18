@@ -365,7 +365,7 @@ export async function main() {
     //
     // Deliberately NOT paired with notifyMirroredWrites() the way the main
     // per-country batch below is — investigated 2026-09-15 while rehearsing
-    // the CROSS_ORG_SHARED_DATA_PROPOSAL.md session 3 pilot locally and
+    // the backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md) session 3 pilot locally and
     // confirmed this is correct, not a gap: META_KEY starts with `seed-meta:`,
     // one of scripts/shared/sync-domains.mjs's own DENY_PREFIXES ("Sync-job
     // bookkeeping written by the seed pipeline itself"), so notifyChange()

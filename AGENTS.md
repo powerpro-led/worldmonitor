@@ -51,6 +51,7 @@ Real-time global intelligence dashboard. TypeScript SPA (Vite + Preact) with 159
 ├── e2e/                    # Playwright E2E specs
 ├── docker/                 # Docker build for Railway services
 ├── deploy/                 # Deployment configs (nginx)
+├── backlog/                # Backlog.md: tasks, decisions, process docs (CLI-managed; see doc-3)
 └── CONCEPTS.md             # Shared domain vocabulary (entities, named processes, status concepts)
 ```
 
@@ -208,7 +209,7 @@ Heavy checks (`test:data`, typechecks, edge-bundle) must run **sequentially** in
 - **Before starting work on an issue:** check for parallel/duplicate work first — `gh pr list --search "<issue#>"` AND `git worktree list` (background codex/claude sessions ship PRs under the same account).
 - **Merge authority is explicit and non-delegable:** never merge a PR, enable auto-merge, queue a merge, or run any equivalent GitHub merge action unless the user has explicitly requested that specific action in the current conversation. A request to implement, ship, push, create a PR, or monitor CI does **not** authorize merging. Wait for clear approval and report the ready state instead.
 - **After pushing a PR:** do not sleep-poll CI. Start `gh pr checks <n> --watch` as a background task, or report the current check state; never turn on auto-merge without the explicit approval above.
-- **docs/plans/ is gitignored** — plan documents are local working state and do not travel between worktrees or ship in PRs.
+- **Process documents live in `backlog/`** (tasks, decisions, designs, plans, the one handoff doc, the pitfalls doc), changed only through the `backlog` CLI. Start with `backlog doc view doc-3 --plain` (the rules), then `doc-2` (handoff) and `doc-1` (pitfalls). Do not put handoffs, plans or trackers in the repo root or next to code.
 - **PR-review verification:** never assert a finding is fixed/stale from memory — re-fetch the PR head SHA and diff the cited lines first.
 
 ## Deployment
@@ -238,3 +239,28 @@ Heavy checks (`test:data`, typechecks, edge-bundle) must run **sequentially** in
 > See [Agent Skills](.github/skills/README.md) before working on tasks covered by these skills.
 
 <!-- agent-ninja-END -->
+
+<!-- BACKLOG.MD GUIDELINES START -->
+<!-- backlog.md-instructions-version: 1.55.3 -->
+<CRITICAL_INSTRUCTION>
+
+## Backlog.md Workflow
+
+This project uses Backlog.md for task and project management.
+
+**At the beginning of each conversation in this project, run `backlog instructions overview` before answering or taking action. Re-read it only if you have not read it yet in the current conversation.**
+
+Use the overview to decide whether to search, read, create, or update Backlog tasks.
+
+Before task lifecycle actions, read the matching detailed guide:
+
+- `backlog instructions task-creation` before creating or splitting tasks
+- `backlog instructions task-execution` before planning, changing status or assignee, adding a plan or implementation notes, or implementing task work
+- `backlog instructions task-finalization` before checking acceptance criteria, writing final summaries, or moving tasks to terminal statuses
+
+Use `backlog <command> --help` before running unfamiliar commands. Help shows options, fields, and examples.
+
+Do not edit Backlog task, draft, document, decision, or milestone markdown files directly. Use the `backlog` CLI so metadata, relationships, and history stay consistent.
+
+</CRITICAL_INSTRUCTION>
+<!-- BACKLOG.MD GUIDELINES END -->

@@ -12,7 +12,7 @@ const VERCEL_JSON_PATH = join(ROOT, 'vercel.json');
 const vercelConfig = JSON.parse(readFileSync(VERCEL_JSON_PATH, 'utf-8'));
 
 // The static agent-card.json (A2A discovery manifest) was retired along with
-// the rest of the public agent-discovery surface — see TASKS.md. The /a2a
+// the rest of the public agent-discovery surface — see backlog doc-6 (was TASKS.md). The /a2a
 // JSON-RPC endpoint itself stays live (it's part of the core web app), so its
 // deployability and behavior are still guarded below.
 describe('a2a: deployment wiring', () => {

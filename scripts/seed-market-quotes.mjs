@@ -7,7 +7,7 @@
  *   RSS-origin; MUST NOT set payload.description. Enforced by
  *   tests/notification-relay-payload-audit.test.mjs. The publisher moved here
  *   from ais-relay.cjs's seedMarketQuotes when the Market loop was decomposed
- *   in P14 Phase 2 (session 63 — see PLATFORM_ARCHITECTURE.md).
+ *   in P14 Phase 2 (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)).
  */
 
 import { loadEnvFile, loadSharedConfig, sleep, CHROME_UA, runSeed, parseYahooChart, writeExtraKey, extendExistingTtl, readCanonicalEnvelopeMeta, readSeedSnapshot, writeFreshnessMetadata } from './_seed-utils.mjs';

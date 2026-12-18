@@ -224,7 +224,7 @@ test('checkPublicBoundary: a transient first-attempt failure on the endpoint rec
   // First call 503s (cold start); the retry returns a clean bootstrap response
   // → the boundary stays green. (BOUNDARY_CHECKS currently has one entry,
   // /api/bootstrap — api/product-catalog.js was retired along with the Dodo
-  // pricing-catalog feature it served, see TASKS.md's "Dodo" residue sweep.)
+  // pricing-catalog feature it served, see backlog doc-6 (was TASKS.md)'s "Dodo" residue sweep.)
   const callCount = {};
   globalThis.fetch = async (url) => {
     const path = new URL(url).pathname;

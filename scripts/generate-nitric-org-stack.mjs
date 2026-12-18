@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Generates `nitric.<org>.yaml` (a Nitric stack file — deploy-target config:
 // provider, region, gcp-project-id, per-service resource overrides).
-// Workstream 5 (PLATFORM_ARCHITECTURE.md).
+// Workstream 5 (backlog doc-4 (was PLATFORM_ARCHITECTURE.md)).
 //
 // `nitric.gcp.yaml` (this repo's only stack file before this pivot) hardcoded
 // `gcp-project-id: apps-453107` / `region: us-central1` — every org would

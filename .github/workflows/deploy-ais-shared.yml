@@ -1,7 +1,7 @@
 name: Deploy Shared AIS Ingest (P14 / P17)
 
 # The ONE shared AIS-ingest deploy — scripts/ais-relay.cjs run once for every
-# org (PLATFORM_ARCHITECTURE.md P14 / P16 / P17; deploy/shared/README.md).
+# org (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P14 / P16 / P17; deploy/shared/README.md).
 #
 # wss://stream.aisstream.io is the one genuinely persistent connection in the
 # stack and the vessel feed is public + identical per tenant, so it runs

@@ -2,7 +2,7 @@ name: Release
 
 # Publishes a worldmonitor-local release when a v* tag is pushed. This is the
 # ONLY production path — `node scripts/build-release-bundle.mjs` locally is
-# dev/test only (see LOCAL_APP_INITIATIVE.md Phase 4 / D10).
+# dev/test only (see backlog doc-7 (was LOCAL_APP_INITIATIVE.md) Phase 4 / D10).
 #
 # Model B ⇒ no repo secrets: `dist/` is built with blank VITE_SUPABASE_* and the
 # standalone backend injects window.__WM_RUNTIME_CONFIG from its own .env at

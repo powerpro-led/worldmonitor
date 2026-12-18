@@ -2,7 +2,7 @@
 // systemic real-time-sync gap where a seeder building its own redisPipeline()
 // SETs mirrored rows directly and never nudges sync-listener.mjs (so the
 // domain only refreshes on the 6h full reconciliation). See the helper's own
-// comment in scripts/_seed-utils.mjs and TASKS.md's data-pipeline review #4.
+// comment in scripts/_seed-utils.mjs and backlog doc-6 (was TASKS.md)'s data-pipeline review #4.
 
 import { test, beforeEach, afterEach } from 'node:test';
 import { strict as assert } from 'node:assert';

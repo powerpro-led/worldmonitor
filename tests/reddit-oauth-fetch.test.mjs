@@ -5,7 +5,7 @@
 // normalization) moved out of scripts/ais-relay.cjs into the shared
 // scripts/_reddit-hot.cjs when both consumer loops (Social Velocity, WSB
 // Tickers) were extracted to standalone crons (P14 Phase 2, session 63 — see
-// PLATFORM_ARCHITECTURE.md). These tests assert against that module's source
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). These tests assert against that module's source
 // text plus the two consumer scripts, pinning the same contract they always did.
 
 import { readFileSync } from 'node:fs';

@@ -1,6 +1,6 @@
 /**
  * Cloud org-admin connection for the Workstream 6 admin panel
- * (PLATFORM_ARCHITECTURE.md P5, corrected S59: Vercel-hosted `settings.html`,
+ * (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P5, corrected S59: Vercel-hosted `settings.html`,
  * not colocated with the worker).
  *
  * `settings.html` serves two audiences from one shared build: the Tauri

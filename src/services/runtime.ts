@@ -255,7 +255,7 @@ function extractHostnames(...urls: (string | undefined)[]): string[] {
 // NOTE: only 4 of the 5 variant subdomains are listed here (tech, not
 // finance/commodity/happy/energy) — a pre-existing scope oddity carried
 // forward as-is rather than silently "completed" during the domain sweep;
-// see TASKS.md for the flag.
+// see backlog doc-6 (was TASKS.md) for the flag.
 const APP_HOSTS = new Set([
   APP_DOMAIN,
   `www.${APP_DOMAIN}`,

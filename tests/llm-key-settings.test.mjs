@@ -1,6 +1,6 @@
 /**
  * Source-grep regression tests for the per-operator LLM-key settings tab
- * (PLATFORM_ARCHITECTURE.md Workstream 3 Parts B/C).
+ * (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 3 Parts B/C).
  *
  * Source-grep rather than a DOM-mounted render, matching this repo's
  * established pattern for inline-HTML-string settings content (see

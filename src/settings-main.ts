@@ -844,7 +844,7 @@ function handleSearch(query: string): void {
 // Desktop never sees any of this (isDesktopRuntime() short-circuits it in
 // initSettingsWindow()). Everywhere else `settings.html` loads — today
 // that means the org-admin panel riding the existing Vercel `dist/` build
-// (PLATFORM_ARCHITECTURE.md P5) — the page must first resolve which org's
+// (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P5) — the page must first resolve which org's
 // Supabase project it's managing (no org is baked into this shared build),
 // then confirm a signed-in session, then confirm that session is an org
 // admin, before the normal category-editing UI has anything real to show.

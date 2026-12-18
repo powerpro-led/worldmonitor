@@ -1,7 +1,7 @@
 // @vitest-environment node
 
 /**
- * Workstream 5 (PLATFORM_ARCHITECTURE.md, OQ-P7) — the worker-side mirror of
+ * Workstream 5 (backlog doc-4 (was PLATFORM_ARCHITECTURE.md), OQ-P7) — the worker-side mirror of
  * the LOCAL backend's `loadConfigIntoEnv()` (vscode-extension/sidecar/config-store.mjs):
  * periodically copies `pipeline_config` rows into `process.env` so a live
  * admin-panel edit reaches a running worker within 5 minutes without a

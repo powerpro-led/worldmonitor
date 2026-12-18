@@ -1,5 +1,5 @@
 // Unit coverage for scripts/seed-news-digest.mjs — the warm-ping seeder that
-// keeps `news:digest:v1:<variant>:<lang>` alive (PLATFORM_ARCHITECTURE.md
+// keeps `news:digest:v1:<variant>:<lang>` alive (backlog doc-4 (was PLATFORM_ARCHITECTURE.md)
 // Workstream 7). The module's `_isDirectRun` guard keeps this import from
 // firing loadEnvFile() or a live run.
 

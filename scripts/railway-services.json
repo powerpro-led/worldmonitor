@@ -139,25 +139,25 @@
     "entry": "scripts/seed-telegram.mjs",
     "deployMode": "nixpacks-root-repo",
     "service": "seed-telegram",
-    "documentedAt": "PLATFORM_ARCHITECTURE.md P14 Phase 2 tail / decision P18 — Telegram MTProto poll loop extracted from scripts/ais-relay.cjs as a per-org --once job (session 67)"
+    "documentedAt": "backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P14 Phase 2 tail / decision P18 — Telegram MTProto poll loop extracted from scripts/ais-relay.cjs as a per-org --once job (session 67)"
   },
   {
     "entry": "scripts/seed-transit-summaries.mjs",
     "deployMode": "nixpacks-root-repo",
     "service": "seed-transit-summaries",
-    "documentedAt": "PLATFORM_ARCHITECTURE.md P14 Phase 2 tail — the TransitSummary merge extracted from scripts/ais-relay.cjs to a per-org cron (supersedes P16 for the summary half; session 67)"
+    "documentedAt": "backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P14 Phase 2 tail — the TransitSummary merge extracted from scripts/ais-relay.cjs to a per-org cron (supersedes P16 for the summary half; session 67)"
   },
   {
     "entry": "scripts/sync-ais-results.mjs",
     "deployMode": "nixpacks-root-repo",
     "service": "sync-ais-results",
-    "documentedAt": "PLATFORM_ARCHITECTURE.md P14 Phase 2 tail / decision P17 — bridges supply_chain:chokepoint_transits:v1 from the shared AIS-results Upstash into each org's Upstash (session 67)"
+    "documentedAt": "backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P14 Phase 2 tail / decision P17 — bridges supply_chain:chokepoint_transits:v1 from the shared AIS-results Upstash into each org's Upstash (session 67)"
   },
   {
     "entry": "scripts/sync-shared-results.mjs",
     "deployMode": "nixpacks-root-repo",
     "service": "sync-shared-results",
-    "documentedAt": "CROSS_ORG_SHARED_DATA_PROPOSAL.md session 3 — generalized changelog+cursor bridge from the data-shared deploy's Upstash into each org's Upstash. Runs per-org (like sync-ais-results, NOT centralized itself)."
+    "documentedAt": "backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md) session 3 — generalized changelog+cursor bridge from the data-shared deploy's Upstash into each org's Upstash. Runs per-org (like sync-ais-results, NOT centralized itself)."
   },
   {
     "entry": "scripts/seed-fx-yoy.mjs",
@@ -171,7 +171,7 @@
     "service": "seed-comtrade-bilateral-hs4",
     "documentedAt": "docs/railway-seed-consolidation-runbook.md#standalone-seed-crons-added-after-this-snapshot",
     "centralized": true,
-    "centralizedNote": "CROSS_ORG_SHARED_DATA_PROPOSAL.md session 3 pilot — runs ONLY on the data-shared deploy now (gcp/scheduler/main.ts filters this out of every org's own scheduler). scripts/sync-shared-results.mjs bridges its output into each org's Upstash."
+    "centralizedNote": "backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md) session 3 pilot — runs ONLY on the data-shared deploy now (gcp/scheduler/main.ts filters this out of every org's own scheduler). scripts/sync-shared-results.mjs bridges its output into each org's Upstash."
   },
   {
     "entry": "scripts/seed-hs2-chokepoint-exposure.mjs",
@@ -347,7 +347,7 @@
       "EIA_API_KEY",
       "FINNHUB_API_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-first session: orphaned seeder, Economic Indicators panel had no FRED data"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-first session: orphaned seeder, Economic Indicators panel had no FRED data"
   },
   {
     "entry": "scripts/seed-prediction-markets.mjs",
@@ -357,7 +357,7 @@
       "UPSTASH_REDIS_REST_URL",
       "UPSTASH_REDIS_REST_TOKEN"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-first session: orphaned seeder, Predictions panel had no data"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-first session: orphaned seeder, Predictions panel had no data"
   },
   {
     "entry": "scripts/seed-supply-chain-trade.mjs",
@@ -369,7 +369,7 @@
       "WTO_API_KEY",
       "FRED_API_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-first session: orphaned seeder, Trade Policy panel had zero trade:* keys"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-first session: orphaned seeder, Trade Policy panel had zero trade:* keys"
   },
   {
     "entry": "scripts/seed-trade-flows.mjs",
@@ -379,7 +379,7 @@
       "UPSTASH_REDIS_REST_URL",
       "UPSTASH_REDIS_REST_TOKEN"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-first session: orphaned seeder, Trade Policy flows tab had no data"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-first session: orphaned seeder, Trade Policy flows tab had no data"
   },
   {
     "entry": "scripts/seed-aviation.mjs",
@@ -391,7 +391,7 @@
       "AVIATIONSTACK_API",
       "ICAO_API_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 flightDelays EMPTY"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 flightDelays EMPTY"
   },
   {
     "entry": "scripts/seed-bigmac.mjs",
@@ -402,13 +402,13 @@
       "UPSTASH_REDIS_REST_TOKEN",
       "EXA_API_KEYS"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 bigmac prices unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 bigmac prices unseeded"
   },
   {
     "entry": "scripts/seed-bundle-imf-extended.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-bundle-imf-extended",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 wraps 4 IMF WEO seeders, none of which were registered either"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 wraps 4 IMF WEO seeders, none of which were registered either"
   },
   {
     "entry": "scripts/seed-conflict-intel.mjs",
@@ -420,13 +420,13 @@
       "ACLED_EMAIL",
       "ACLED_PASSWORD"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 gdeltIntel/unrest adjacent; ACLED feed unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 gdeltIntel/unrest adjacent; ACLED feed unseeded"
   },
   {
     "entry": "scripts/seed-cot.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-cot",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 CFTC COT positioning unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 CFTC COT positioning unseeded"
   },
   {
     "entry": "scripts/seed-cyber-threats.mjs",
@@ -439,7 +439,7 @@
       "OTX_API_KEY",
       "ABUSEIPDB_API_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 cyberThreats EMPTY"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 cyberThreats EMPTY"
   },
   {
     "entry": "scripts/seed-earnings-calendar.mjs",
@@ -450,13 +450,13 @@
       "UPSTASH_REDIS_REST_TOKEN",
       "FINNHUB_API_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 earningsCalendar STALE_SEED"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 earningsCalendar STALE_SEED"
   },
   {
     "entry": "scripts/seed-earthquakes.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-earthquakes",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 earthquakes EMPTY"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 earthquakes EMPTY"
   },
   {
     "entry": "scripts/seed-economic-calendar.mjs",
@@ -467,7 +467,7 @@
       "UPSTASH_REDIS_REST_TOKEN",
       "FRED_API_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 econCalendar STALE_SEED"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 econCalendar STALE_SEED"
   },
   {
     "entry": "scripts/seed-electricity-prices.mjs",
@@ -478,31 +478,31 @@
       "UPSTASH_REDIS_REST_TOKEN",
       "EIA_API_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 electricityPrices EMPTY"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 electricityPrices EMPTY"
   },
   {
     "entry": "scripts/seed-ember-electricity.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-ember-electricity",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 Ember electricity dataset unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 Ember electricity dataset unseeded"
   },
   {
     "entry": "scripts/seed-energy-intelligence.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-energy-intelligence",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 energy intelligence rollup unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 energy intelligence rollup unseeded"
   },
   {
     "entry": "scripts/seed-energy-spine.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-energy-spine",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 energy spine unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 energy spine unseeded"
   },
   {
     "entry": "scripts/seed-fear-greed.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-fear-greed",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 fearGreedIndex EMPTY"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 fearGreedIndex EMPTY"
   },
   {
     "entry": "scripts/seed-fire-detections.mjs",
@@ -514,7 +514,7 @@
       "NASA_FIRMS_API_KEY",
       "FIRMS_API_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 wildfires EMPTY + wildfiresBootstrap STALE_SEED"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 wildfires EMPTY + wildfiresBootstrap STALE_SEED"
   },
   {
     "entry": "scripts/seed-forecast-bets.mjs",
@@ -525,7 +525,7 @@
       "UPSTASH_REDIS_REST_TOKEN",
       "FORECAST_BETS_ENSEMBLE"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 shadow bet stream unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 shadow bet stream unseeded"
   },
   {
     "entry": "scripts/seed-fuel-prices.mjs",
@@ -536,13 +536,13 @@
       "UPSTASH_REDIS_REST_TOKEN",
       "EIA_API_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 fuel prices unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 fuel prices unseeded"
   },
   {
     "entry": "scripts/seed-fx-rates.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-fx-rates",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 fx rates unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 fx rates unseeded"
   },
   {
     "entry": "scripts/seed-grocery-basket.mjs",
@@ -554,13 +554,13 @@
       "EXA_API_KEYS",
       "FIRECRAWL_API_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 grocery basket unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 grocery basket unseeded"
   },
   {
     "entry": "scripts/seed-hormuz.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-hormuz",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 Hormuz chokepoint unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 Hormuz chokepoint unseeded"
   },
   {
     "entry": "scripts/seed-military-flights.mjs",
@@ -575,7 +575,7 @@
       "PROXY_URL",
       "WINGBITS_API_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 militaryFlights EMPTY"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 militaryFlights EMPTY"
   },
   {
     "entry": "scripts/seed-military-maritime-news.mjs",
@@ -587,25 +587,25 @@
       "APP_DOMAIN",
       "WORLDMONITOR_RELAY_KEY"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 USNI fleet + NGA nav warnings unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 USNI fleet + NGA nav warnings unseeded"
   },
   {
     "entry": "scripts/seed-radiation-watch.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-radiation-watch",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 radiationWatch EMPTY"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 radiationWatch EMPTY"
   },
   {
     "entry": "scripts/seed-research.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-research",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 research trending/arxiv/HN unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 research trending/arxiv/HN unseeded"
   },
   {
     "entry": "scripts/seed-sanctions-pressure.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-sanctions-pressure",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 sanctionsPressure + sanctionsEntities EMPTY"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 sanctionsPressure + sanctionsEntities EMPTY"
   },
   {
     "entry": "scripts/seed-security-advisories.mjs",
@@ -617,31 +617,31 @@
       "RELAY_URL",
       "APP_DOMAIN"
     ],
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 securityAdvisories EMPTY"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 securityAdvisories EMPTY"
   },
   {
     "entry": "scripts/seed-thermal-escalation.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-thermal-escalation",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 thermal escalation signals unseeded"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 thermal escalation signals unseeded"
   },
   {
     "entry": "scripts/seed-unrest-events.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-unrest-events",
-    "documentedAt": "TASKS.md \u2014 thirty-second session: orphaned seeder sweep \u2014 unrestEvents EMPTY"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-second session: orphaned seeder sweep \u2014 unrestEvents EMPTY"
   },
   {
     "entry": "scripts/seed-global-tenders.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-global-tenders",
-    "documentedAt": "TASKS.md \u2014 thirty-fifth session: orphaned seeder sweep \u2014 globalTendersCanadaBuys/globalTendersContractsFinder SEED_ERROR, never registered by session 32's sweep"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 thirty-fifth session: orphaned seeder sweep \u2014 globalTendersCanadaBuys/globalTendersContractsFinder SEED_ERROR, never registered by session 32's sweep"
   },
   {
     "entry": "scripts/fetch-gpsjam.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "fetch-gpsjam",
-    "documentedAt": "TASKS.md \u2014 fortieth session: scheduled nowhere; any Redis reset wiped intelligence:gpsjam:v2 and /api/gpsjam 503'd until a manual re-run. Cadence 'daily' from the script header (REDIS_TTL 48h = 2\u00d7 daily)"
+    "documentedAt": "backlog doc-6 (was TASKS.md) \u2014 fortieth session: scheduled nowhere; any Redis reset wiped intelligence:gpsjam:v2 and /api/gpsjam 503'd until a manual re-run. Cadence 'daily' from the script header (REDIS_TTL 48h = 2\u00d7 daily)"
   },
   {
     "entry": "scripts/seed-news-digest.mjs",
@@ -650,12 +650,12 @@
     "requiredEnv": [
       "APP_DOMAIN"
     ],
-    "documentedAt": "scripts/seed-news-digest.mjs (header docblock declares */10 cron) + PLATFORM_ARCHITECTURE.md Workstream 7 \u2014 list-feed-digest had no seeder; warms news:digest:v1:<variant>:<lang> so the operator mirror carries it"
+    "documentedAt": "scripts/seed-news-digest.mjs (header docblock declares */10 cron) + backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 7 \u2014 list-feed-digest had no seeder; warms news:digest:v1:<variant>:<lang> so the operator mirror carries it"
   },
   {
     "entry": "scripts/seed-chokepoint-flows.mjs",
     "deployMode": "nixpacks-root-scripts",
     "service": "seed-chokepoint-flows",
-    "documentedAt": "PLATFORM_ARCHITECTURE.md P14 Phase 2 (session 61) \u2014 previously invoked only via scripts/ais-relay.cjs's own execFile wrapper (6h interval), never independently scheduled; gcp/scheduler/main.ts's own ORPHANS_NOT_SCHEDULED comment already documented this exact gap. Now registered directly; the ais-relay wrapper is deleted."
+    "documentedAt": "backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P14 Phase 2 (session 61) \u2014 previously invoked only via scripts/ais-relay.cjs's own execFile wrapper (6h interval), never independently scheduled; gcp/scheduler/main.ts's own ORPHANS_NOT_SCHEDULED comment already documented this exact gap. Now registered directly; the ais-relay wrapper is deleted."
   }
 ]

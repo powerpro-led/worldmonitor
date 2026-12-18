@@ -1,3 +1,16 @@
+---
+id: doc-8
+title: ORG_PROVISIONING_BRIDGE_HANDOFF (legacy)
+type: other
+created_date: '2026-12-18T12:35:00Z'
+updated_date: '2026-12-18T12:39:00Z'
+---
+> **Legacy document, moved here from `ORG_PROVISIONING_BRIDGE_HANDOFF.md` on 2026-12-18** when Backlog.md was set up.
+> The content is unchanged except that references to other moved docs now name their backlog doc ids.
+> It has not been re-checked against the current code. Much of it describes the multi-tenant org
+> platform that decision-1 retires. Its open items have not yet been extracted into tasks; that is
+> tracked by the legacy-doc triage task (`backlog search "legacy process docs"`).
+
 # Handoff — `github-identity-bridge` moved to `../org-provisioning`; drop worldmonitor's vendored copy
 
 > **STATUS (checked 2026-09-15, new worldmonitor session): still PENDING, do not
@@ -130,14 +143,14 @@ use the issuer URL + `BRIDGE_CLIENT_ID`/`SECRET`, which don't change.
 
 ### Docs to update
 
-- `PLATFORM_ARCHITECTURE.md` — **P9** ("bridge is per-tenant-project by
+- `backlog doc-4 (was PLATFORM_ARCHITECTURE.md)` — **P9** ("bridge is per-tenant-project by
   construction"): still true, but ownership moves out of this repo to
   `../org-provisioning`; the deploy is a provisioning step, not a Workstream-5
   step. Add to the session log.
 - `deploy/orgs/README.md` — the `github-identity-bridge` 5-secrets paragraph now
   points at `org-provisioning/README.md`; the deploy actions list drops the
   bridge `functions deploy` / `register-provider.ts` entries.
-- `CHANGELOG.md`, `TASKS.md` — as you normally track.
+- `CHANGELOG.md`, `backlog doc-6 (was TASKS.md)` — as you normally track.
 
 ## Sequencing / safety
 

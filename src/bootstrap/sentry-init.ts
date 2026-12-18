@@ -46,7 +46,7 @@ function buildSentryInitOptions(): Parameters<SentryNs['init']>[0] {
     enabled: Boolean(sentryDsn) && !location.hostname.startsWith('localhost') && !('__TAURI_INTERNALS__' in window),
     // NOTE: only 4 of the 5 variant subdomains (not energy) — a pre-existing
     // scope oddity carried forward as-is rather than silently "completed"
-    // during the domain sweep; see TASKS.md for the flag.
+    // during the domain sweep; see backlog doc-6 (was TASKS.md) for the flag.
     allowUrls: [
       new RegExp(`https?:\\/\\/(${['www', 'tech', 'finance', 'commodity', 'happy'].join('\\.|')}\\.)?${APP_DOMAIN.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`),
       /https?:\/\/.*\.vercel\.app/,

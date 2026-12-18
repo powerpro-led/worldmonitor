@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { parse as parseYaml } from 'yaml';
 import { buildOrgStack } from '../scripts/generate-nitric-org-stack.mjs';
 
-// Workstream 5 (PLATFORM_ARCHITECTURE.md), reworked for PER_ORG_PROVISIONING_CONTRACT.md
+// Workstream 5 (backlog doc-4 (was PLATFORM_ARCHITECTURE.md)), reworked for PER_ORG_PROVISIONING_CONTRACT.md
 // §9 step 5 (2026-09-10): scripts/generate-nitric-org-stack.mjs templates a per-org
 // Nitric stack file (region + gcp-project-id) from two CLI flags fed by
 // deploy-org.reusable.yml's workflow_call inputs — org-provisioning/orgs/<org>.yml

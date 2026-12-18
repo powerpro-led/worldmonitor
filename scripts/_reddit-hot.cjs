@@ -4,7 +4,7 @@
 // Ported verbatim from the block that used to live inside scripts/ais-relay.cjs
 // ("Reddit data fetch (shared across social-velocity + WSB tickers)") when both
 // consumer loops were extracted to standalone crons (P14 Phase 2, session 63 —
-// see PLATFORM_ARCHITECTURE.md).
+// see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)).
 //
 // Reddit's Responsible Builder Policy (2026) serves an HTML 403 to the
 // unauthenticated www.reddit.com/r/<sub>/hot.json endpoint regardless of exit

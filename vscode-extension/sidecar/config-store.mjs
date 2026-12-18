@@ -14,7 +14,7 @@
  * cloud path) and the sidecar can't be rewritten to call an accessor. Instead
  * `loadConfigIntoEnv()` copies rows into `process.env`.
  *
- * TWO PRECEDENCE RULES, not one (PLATFORM_ARCHITECTURE.md Workstream 1):
+ * TWO PRECEDENCE RULES, not one (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 1):
  *
  *   - OPERATOR-SUPPLIED keys (the two public Supabase values from `org.env`,
  *     the per-operator LLM key): `.env` / a real env var WINS, and config.db is
@@ -34,7 +34,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 /**
- * The per-operator LLM credential set (PLATFORM_ARCHITECTURE.md Workstream 3 /
+ * The per-operator LLM credential set (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 3 /
  * OQ-P4). The ONLY data-source-style keys an operator supplies locally — the
  * other ~26 are org-admin-tier and live in the org's cloud (P3). Set from the
  * dashboard's LLM-key modal (`/api/local-llm-config`) or the CLI (`config set`),

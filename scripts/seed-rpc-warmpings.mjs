@@ -10,7 +10,7 @@
 // reports STALE_SEED until the next organic dashboard request happens to hit a
 // cold handler. ais-relay.cjs carried four near-identical in-process
 // `startBootSeedLoop` warm-ping loops for exactly this; they moved here as one
-// script in P14 Phase 2 (see PLATFORM_ARCHITECTURE.md) since the per-org deploy
+// script in P14 Phase 2 (see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)) since the per-org deploy
 // is losing its pinned ais-relay instance.
 //
 // WHAT IT DOES

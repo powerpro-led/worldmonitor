@@ -17,7 +17,7 @@
  * risk-level derivation, output-field shaping, and the >=50 notification
  * threshold) from the startCorridorRiskSeedLoop() that used to live inside
  * scripts/ais-relay.cjs — P14 Phase 2 loop-extraction pass (see
- * PLATFORM_ARCHITECTURE.md session 63). Two deliberate deviations from the
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md) session 63). Two deliberate deviations from the
  * relay loop:
  *   1. The relay kicked seedTransitSummaries() immediately after a successful
  *      corridor-risk write. That merge is now the per-org

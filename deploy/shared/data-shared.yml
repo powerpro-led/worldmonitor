@@ -1,5 +1,5 @@
 # deploy/shared/data-shared.yml — non-secret config for the shared
-# centralized-seeder deploy (CROSS_ORG_SHARED_DATA_PROPOSAL.md, session 3
+# centralized-seeder deploy (backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md), session 3
 # design + pilot). See deploy/shared/README.md.
 #
 # Everything secret (GCP creds, Pulumi token, the shared write-side Upstash

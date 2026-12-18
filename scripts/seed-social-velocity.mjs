@@ -8,7 +8,7 @@
  *
  * Ported from the startSocialVelocitySeedLoop() that used to live inside
  * scripts/ais-relay.cjs (P14 Phase 2 loop-extraction pass — see
- * PLATFORM_ARCHITECTURE.md). Reddit fetching moved verbatim to the shared
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). Reddit fetching moved verbatim to the shared
  * scripts/_reddit-hot.cjs. The 500 ms inter-subreddit spacing is kept.
  *
  * This one is HAND-ROLLED rather than built on runSeed() because it writes a

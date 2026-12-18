@@ -9,7 +9,7 @@
  *
  * Ported from the `seedSectorSummary()` sub-seed of `ais-relay.cjs`'s
  * `seedAllMarketData` loop — P14 Phase 2 loop-extraction pass (see
- * PLATFORM_ARCHITECTURE.md). This was the ONE sub-seed of that 9-way bundle
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). This was the ONE sub-seed of that 9-way bundle
  * with no standalone replacement anywhere (the other 8 are covered by
  * seed-market-quotes.mjs / seed-commodity-quotes.mjs / seed-crypto-sectors.mjs
  * and seed-bundle-market-backup.mjs); extracting it unblocks deleting the whole

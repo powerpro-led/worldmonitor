@@ -10,7 +10,7 @@
 //
 // NOTE: a per-UA throttle is a rate limit, not an auth wall. If Yahoo request
 // volume is the real driver this will decay again — the durable fix is fewer/
-// better-cached Yahoo calls, not another UA. See TASKS.md.
+// better-cached Yahoo calls, not another UA. See backlog doc-6 (was TASKS.md).
 export const CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36';
 
 export function clampInt(value: number | undefined, fallback: number, min: number, max: number): number {

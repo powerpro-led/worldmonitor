@@ -194,7 +194,7 @@ describe('api/mcp.ts — tools/list description compression (v1.7.0)', () => {
     it('R5: mutating result.inputSchema.properties.<x>.enum does NOT mutate registry (direct-enum case)', async () => {
       // get_prediction_markets.category has direct enum (api/mcp/registry/cache-tools.ts).
       // Was get_news_intelligence.topic until GdeltIntelPanel's topic filter was removed
-      // 2026-08-31 along with the panel itself — see TASKS.md's FORTIETH-session HANDOFF.
+      // 2026-08-31 along with the panel itself — see backlog doc-6 (was TASKS.md)'s FORTIETH-session HANDOFF.
       const tools1 = await getRegistry();
       const a1 = tools1.find(t => t.name === 'get_prediction_markets');
       assert.ok(Array.isArray(a1.inputSchema.properties.category?.enum),

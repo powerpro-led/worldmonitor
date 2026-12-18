@@ -10,7 +10,7 @@
  * Ported verbatim (filters, satClassify, TLE triple-line parse) from the
  * startSatelliteSeedLoop() that used to live inside scripts/ais-relay.cjs —
  * extracted as part of the P14 Phase 2 loop-extraction pass (see
- * PLATFORM_ARCHITECTURE.md). No @notification-source tag: this loop never
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). No @notification-source tag: this loop never
  * called publishNotificationEvent. The relay's 20-min in-loop retry on an
  * empty/failed fetch is dropped — runSeed() extends last-good TTL on failure
  * and the next cron tick (2h) is the retry, matching the seed-gscpi.mjs

@@ -19,7 +19,7 @@
  * classifyCacheKey, the CLASSIFY_LLM_PROVIDERS fallback chain, and the
  * per-variant / per-batch loop bodies) from the startClassifySeedLoop() that
  * used to live inside scripts/ais-relay.cjs — P14 Phase 2 loop-extraction pass
- * (see PLATFORM_ARCHITECTURE.md session 64). Identifiers keep their relay*
+ * (see backlog doc-4 (was PLATFORM_ARCHITECTURE.md) session 64). Identifiers keep their relay*
  * names so tests/importance-score-parity.test.mjs can still locate the scorer
  * by name and eval it against the TS digest scorer.
  *

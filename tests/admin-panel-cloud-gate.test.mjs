@@ -1,6 +1,6 @@
 /**
  * Source-grep regression tests for the Workstream 6 (admin panel)
- * cloud-admin gate (PLATFORM_ARCHITECTURE.md P5, corrected S59): connect
+ * cloud-admin gate (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P5, corrected S59): connect
  * org -> sign in with GitHub -> app_metadata.wm_admin check, ahead of
  * settings.html's existing category-editing UI.
  *

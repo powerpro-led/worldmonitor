@@ -35,7 +35,7 @@ const regionalAlertEmitterSrc = readFileSync(resolve(__dirname, '..', 'scripts',
 const notificationDedupSrc = readFileSync(resolve(__dirname, '..', 'scripts', 'shared', 'notification-dedup.cjs'), 'utf-8');
 const notificationDedup = require('../scripts/shared/notification-dedup.cjs');
 // market_alert publishing moved out of ais-relay.cjs with the Market seed loop
-// in P14 Phase 2 (session 63 — see PLATFORM_ARCHITECTURE.md). The coalesce
+// in P14 Phase 2 (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). The coalesce
 // helper is now shared; the single publisher is in market-alert-notify.mjs and
 // is invoked from each of the three market seed crons' afterPublish.
 const marketAlertCoalesceKeySrc = readFileSync(resolve(__dirname, '..', 'scripts', 'shared', 'market-alert-coalesce-key.cjs'), 'utf-8');

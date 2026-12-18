@@ -113,7 +113,7 @@ describe('fetchCoinPaprikaTickersById', () => {
 
 // The relay's private _fetchCoinPaprikaTickersById copy went away with the
 // whole ais-relay.cjs Market loop in P14 Phase 2 (session 63 — see
-// PLATFORM_ARCHITECTURE.md). scripts/seed-crypto-quotes.mjs is now the sole
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). scripts/seed-crypto-quotes.mjs is now the sole
 // crypto-quote publisher and uses the shared fetchCoinPaprikaTickersById from
 // _seed-utils.mjs, whose targeted-per-id / bounded-fanout contract is the
 // subject of the fetchCoinPaprikaTickersById describe block above.

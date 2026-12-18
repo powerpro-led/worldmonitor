@@ -9,7 +9,7 @@
  *
  * Ported from the startUsniFleetSeedLoop() that used to live inside
  * scripts/ais-relay.cjs (P14 Phase 2 loop-extraction pass — see
- * PLATFORM_ARCHITECTURE.md). HTML parsing is delegated verbatim to
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). HTML parsing is delegated verbatim to
  * scripts/lib/usni-fleet-parser.cjs (already standalone CJS, test-covered by
  * tests/usni-fleet-parser.test.mjs). The relay's ad-hoc ytFetchViaProxy
  * fallback is replaced with the _proxy-utils.cjs resolveProxyConfig/proxyFetch

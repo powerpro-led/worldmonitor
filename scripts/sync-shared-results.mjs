@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Shared-data bridge — per-org `--once` job (CROSS_ORG_SHARED_DATA_PROPOSAL.md,
+ * Shared-data bridge — per-org `--once` job (backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md),
  * session 3 design + pilot).
  *
  * Generalizes scripts/sync-ais-results.mjs's role (copy a shared deploy's
@@ -13,7 +13,7 @@
  * mechanism, though: that script does a blind `GET` on 2 hardcoded keys every
  * 2 minutes, which is fine for AIS's 2-key case but doesn't scale — this
  * script's cost is proportional to what actually changed, not to how many
- * sources are centralized, by design (see CROSS_ORG_SHARED_DATA_PROPOSAL.md's
+ * sources are centralized, by design (see backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md)'s
  * "Session 3 addendum", point 1).
  *
  * Mechanism: promotes vscode-extension/sidecar/sync-listener.mjs's

@@ -8,7 +8,7 @@
 //   3. scripts/seed-classify.mjs — the classify cron's reader+writer
 //      (independent inline helper, cannot import from .ts). This helper
 //      lived in scripts/ais-relay.cjs until the loop was extracted in P14
-//      Phase 2, session 64 (see PLATFORM_ARCHITECTURE.md).
+//      Phase 2, session 64 (see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)).
 //
 // When the prefix is bumped (v3 → v4 → v5 …), all three sites MUST update
 // in lockstep. This static-analysis test fails if any literal `classify:

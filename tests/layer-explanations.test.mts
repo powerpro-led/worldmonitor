@@ -111,7 +111,7 @@ function maxStaleMin(path: string, seedDomain: string): number {
 // UCDP's writer loop (and UCDP_POLL_INTERVAL_MS) moved out of ais-relay.cjs to
 // the standalone scripts/seed-ucdp-events.mjs, scheduled by
 // scripts/seed-bundle-relay-backup.mjs (P14 Phase 2, session 62 — see
-// PLATFORM_ARCHITECTURE.md). That bundle entry's intervalMs is now the
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). That bundle entry's intervalMs is now the
 // authoritative cadence; HOUR/MIN/DAY are the _bundle-runner.mjs constants
 // bundle files build intervalMs from.
 function bundleIntervalMinutes(path: string, label: string): number {

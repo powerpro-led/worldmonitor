@@ -5,7 +5,7 @@
  *
  * Ported from the Telegram MTProto poll loop that used to live inside
  * scripts/ais-relay.cjs (P14 Phase 2 tail — WS-core + Telegram extraction, see
- * PLATFORM_ARCHITECTURE.md decision P18). In the platform model the AIS relay
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md) decision P18). In the platform model the AIS relay
  * becomes ONE shared deploy; a per-tenant Telegram poller cannot ride it
  * (Telegram creds are not public data and each org polls its own channel set
  * with its own MTProto session), so this runs as a per-org Cloud Scheduler

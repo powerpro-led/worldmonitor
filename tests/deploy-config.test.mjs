@@ -175,7 +175,7 @@ describe('crawlable content corpus deployment contracts', () => {
 
   it('runs the crawlable static corpus generator before Vite builds', () => {
     // build:content-corpus (sitemap.xml injection) was retired along with
-    // public/sitemap.xml itself — see TASKS.md. build:crawlable-corpus (the
+    // public/sitemap.xml itself — see backlog doc-6 (was TASKS.md). build:crawlable-corpus (the
     // actual static-page generator) is unrelated and still runs everywhere.
     assert.equal(
       packageJson.scripts['build:crawlable-corpus'],
@@ -760,7 +760,7 @@ describe('brief magazine CSP override', () => {
 // was retired along with the rest of the public API docs product (private
 // fork, no public API docs) — see the removed build:openapi script.
 // public/.well-known/api-catalog (RFC 9727 linkset) was retired along with
-// the rest of the public agent-discovery surface — see TASKS.md. The
+// the rest of the public agent-discovery surface — see backlog doc-6 (was TASKS.md). The
 // remaining checks here are independent of that file: /openapi.json's own
 // deployability and the still-live Link rel="status" advertisement format.
 describe('agent readiness: openapi build', () => {
@@ -1030,7 +1030,7 @@ describe('agent readiness: agent.txt', () => {
     // Literal 'worldmonitor.app' deliberately not migrated to TEST_APP_DOMAIN
     // here — this asserts on public/agent.txt's REAL committed content, now
     // tracked by scripts/sync-domain-literals.mjs alongside vercel.json/
-    // index.html (see TASKS.md's domain-literal tracked-file list). Migrate
+    // index.html (see backlog doc-6 (was TASKS.md)'s domain-literal tracked-file list). Migrate
     // this assertion only alongside that file, not before.
     assert.ok(agentTxt.includes('https://worldmonitor.app/mcp'), 'agent.txt must point at the MCP server');
   });
@@ -1085,7 +1085,7 @@ describe('agent readiness: homepage Link headers', () => {
       // /docs/documentation target) dropped off with docs/ — no Mintlify
       // site left for it to point at (private fork). api-catalog and
       // agent-skills-index dropped off with the rest of the public
-      // agent-discovery surface — see TASKS.md.
+      // agent-discovery surface — see backlog doc-6 (was TASKS.md).
       const requiredRels = [
         'rel="service-desc"',
         'rel="status"',
@@ -1203,7 +1203,7 @@ describe('vercel deployment excludes api test files', () => {
 
 // The old "registry branding + ARD catalog" describe block lived here —
 // public/.well-known/ai-catalog.json was retired along with the rest of the
-// public agent-discovery surface (see TASKS.md). The live MCP JSON-RPC
+// public agent-discovery surface (see backlog doc-6 (was TASKS.md)). The live MCP JSON-RPC
 // endpoint at api/mcp/* is untouched and still works; nothing left here to
 // guard.
 
@@ -1310,7 +1310,7 @@ describe('variant subdomain dashboard SEO (#4996)', () => {
 
 // The old "NLWeb schemamap (/schemamap.xml)" describe block lived here —
 // public/schemamap.xml was retired along with the rest of the public
-// agent-discovery surface (see TASKS.md). Nothing left to guard.
+// agent-discovery surface (see backlog doc-6 (was TASKS.md)). Nothing left to guard.
 
 // The old "docs MCP facade (/docs/mcp)" and "section-scoped llms.txt files"
 // describe blocks lived here — api/docs-mcp.ts, the Mintlify /docs rewrite,

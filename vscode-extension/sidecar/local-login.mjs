@@ -7,7 +7,7 @@
  * It lives in its own module rather than inline in the CLI because a second
  * caller is expected back: the Local App Initiative's Phase 2 added POST
  * /api/local-login (the settings.html "Sign in with GitHub" button) and the
- * platform pivot then reverted it — see PLATFORM_ARCHITECTURE.md Workstream R,
+ * platform pivot then reverted it — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream R,
  * which deletes the control plane but deliberately KEEPS this module, and
  * Workstream 1, where the post-login step seeds the `local-config` broker
  * cache. Keeping the flow factored out means that re-entry is a new caller,

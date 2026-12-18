@@ -1,6 +1,6 @@
 /**
  * Worker-side `pipeline_config → process.env` hydration (OQ-P7,
- * PLATFORM_ARCHITECTURE.md Workstream 5).
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 5).
  *
  * P3/P5 say an org admin edits the org's ~26 data-source keys live, in
  * Supabase, via the cloud admin panel (Workstream 6). But

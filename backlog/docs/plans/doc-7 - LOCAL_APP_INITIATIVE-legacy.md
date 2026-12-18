@@ -1,12 +1,25 @@
+---
+id: doc-7
+title: LOCAL_APP_INITIATIVE (legacy)
+type: specification
+created_date: '2026-12-18T12:35:00Z'
+updated_date: '2026-12-18T12:39:00Z'
+---
+> **Legacy document, moved here from `LOCAL_APP_INITIATIVE.md` on 2026-12-18** when Backlog.md was set up.
+> The content is unchanged except that references to other moved docs now name their backlog doc ids.
+> It has not been re-checked against the current code. Much of it describes the multi-tenant org
+> platform that decision-1 retires. Its open items have not yet been extracted into tasks; that is
+> tracked by the legacy-doc triage task (`backlog search "legacy process docs"`).
+
 # Local App Initiative — process log
 
-> **⚠️ DEMOTED (session 55).** `PLATFORM_ARCHITECTURE.md` is now the single
+> **⚠️ DEMOTED (session 55).** `backlog doc-4 (was PLATFORM_ARCHITECTURE.md)` is now the single
 > source of truth. This file is the **operator-client sub-track** — the thin
 > read-only local mirror each org's operators run. Its config model changed:
 > operators no longer configure keys (P2/P3/P11), so **Phase 2 is to be
 > reverted** (Workstream R there) and **`v2.13.0` is on hold** (P12). Phases
 > 0/1/3/4 carry forward; Phase 1's `config.db` is repurposed as the
-> `local-config` broker cache (Workstream 1). Read `PLATFORM_ARCHITECTURE.md`
+> `local-config` broker cache (Workstream 1). Read `backlog doc-4 (was PLATFORM_ARCHITECTURE.md)`
 > first.
 
 **Original scope:** turn `worldmonitor-local` (the standalone backend) into an
@@ -17,7 +30,7 @@ production builds to CI.
 
 ## Status
 
-- **As of:** 2026-09-04 (session 55) — **superseded by `PLATFORM_ARCHITECTURE.md`.** Install mechanics done + tested; config model being replaced.
+- **As of:** 2026-09-04 (session 55) — **superseded by `backlog doc-4 (was PLATFORM_ARCHITECTURE.md)`.** Install mechanics done + tested; config model being replaced.
 - **`main` == `origin/main` @ `07c280c`.** Phases 0/1/3/4 landed (`c379806` · `4f7d4f3`+`6d29490` · `1ff78f2`+`3897f7c` · CI commit + `07c280c` log-path fix). Phase 2 = `f1a90be`..`ad77eb8` — **pending revert** (Workstream R).
 - **`v2.13.0` NOT tagged — on hold** (P12): the bundle's config UX (`settings.html` Backend section, `org.env` with Upstash creds, `/api/local-config`) is being replaced. Tag after Platform Workstreams 1–4 + R.
 - **Verified + still valid** (carries forward): the `curl\|sh` / `irm` bootstrap, bundled Node `v22.23.2` (SHA-256 vs nodejs.org), `setup.{sh,ps1}`, `nodeBin()` → bundled runtime, `server/_shared/redis.js` esbuild-into-stage, `release.yml`, `build-backend-lockfile`, slim `backend-package.json` (39 pkgs). wmtest run 2 clean (`/Users/Shared/worldmonitor-wmtest/RESULTS.md`). `install.ps1` still unrun on real Windows.
@@ -93,7 +106,7 @@ Target journey ("form-fill"):
 - [x] CHANGELOG — **done S51.** Orphan `[2.12.1]` folded into `[2.13.0]` as a `### Security` subsection; added a bullet for the identity-bridge issuer derivation.
 - [x] Commit → push — **done S51.** `c379806` on `origin/main`.
 - [ ] ~~`git tag -a v2.13.0` → `gh release create`~~ — **cancelled per D12.** Ships inside the eventual full-initiative release.
-- [ ] (Parallel, independent) Tier B fresh-user test — see `TASKS.md` FORTY-NINTH block
+- [ ] (Parallel, independent) Tier B fresh-user test — see `backlog doc-6 (was TASKS.md)` FORTY-NINTH block
 
 ### Phase 1 — Config store (`.env` → SQLite, `process.env` interface kept)
 

@@ -22,7 +22,7 @@ export class LlmStatusIndicator {
   /**
    * `onClick`, when supplied, makes the indicator a shortcut into the AI
    * settings tab — meaningful only where that tab exists (the VS Code
-   * operator backend; PLATFORM_ARCHITECTURE.md Workstream 3 Part C). Leave
+   * operator backend; backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 3 Part C). Leave
    * unset elsewhere to keep this indicator's prior non-interactive behavior.
    */
   constructor(onClick?: () => void) {

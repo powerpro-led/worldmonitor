@@ -93,7 +93,7 @@ describe('China A/H-share market coverage (#5272)', () => {
 
   it('makes the standalone market-quotes seed consume stock symbols from the shared config', () => {
     // The long-running ais-relay.cjs Market loop was decomposed in P14 Phase 2
-    // (session 63 — see PLATFORM_ARCHITECTURE.md); scripts/seed-market-quotes.mjs
+    // (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); scripts/seed-market-quotes.mjs
     // is now the sole equity-quote publisher and reads the same shared config.
     const seed = readText('scripts/seed-market-quotes.mjs');
     assert.match(seed, /const stocksConfig = loadSharedConfig\('stocks\.json'\)/);

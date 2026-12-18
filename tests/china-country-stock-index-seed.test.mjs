@@ -70,6 +70,6 @@ test('the Railway market seed maintains the China cache alongside its public sto
 });
 
 // The relay-side China-index writer was deleted with the whole ais-relay.cjs
-// Market loop in P14 Phase 2 (session 63 — see PLATFORM_ARCHITECTURE.md). Its
+// Market loop in P14 Phase 2 (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). Its
 // behavior now lives only in scripts/seed-market-quotes.mjs, covered by the
 // "Railway market seed maintains the China cache" test above.

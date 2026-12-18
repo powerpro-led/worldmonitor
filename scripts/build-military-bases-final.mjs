@@ -268,7 +268,7 @@ function main() {
     // mirta+curated alone are ~1K records combined) — warn loudly so this
     // doesn't silently ship as if it were the full dataset.
     console.warn('WARNING: neither pizzint nor osm available — building from mirta+curated only.');
-    console.warn('WARNING: this dataset will be a small fraction of the intended size. See TASKS.md.');
+    console.warn('WARNING: this dataset will be a small fraction of the intended size. See backlog doc-6 (was TASKS.md).');
   }
 
   console.log('');

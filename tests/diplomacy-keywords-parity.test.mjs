@@ -131,7 +131,7 @@ test('server/worldmonitor/news/v1/list-feed-digest.ts sources keywords from cano
 // Drift guards for the two intentionally-untouched mirror sites.
 // scripts/seed-classify.mjs carries the relay* importance-score literals
 // (moved verbatim out of ais-relay.cjs when the Classify loop was extracted
-// in P14 Phase 2, session 64 — see PLATFORM_ARCHITECTURE.md); parallel-analysis.ts
+// in P14 Phase 2, session 64 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); parallel-analysis.ts
 // is a client-side ML helper with a narrower scope (flashpoint only).
 // They keep their inline literals — but the literals MUST match the
 // canonical JSON, so future edits in either file fail this test

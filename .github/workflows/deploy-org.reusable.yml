@@ -57,7 +57,7 @@ name: Deploy Org (reusable)
 #                               Telegram MTProto app + session string (P18).
 #   DATA_SHARED_UPSTASH_REST_URL, DATA_SHARED_UPSTASH_READONLY_TOKEN — the
 #                               SHARED "data-shared" Upstash, read-only
-#                               (CROSS_ORG_SHARED_DATA_PROPOSAL.md session 3) —
+#                               (backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md) session 3) —
 #                               same value for every org, same shape as the
 #                               AIS_RESULTS_* pair above. Consumed only by
 #                               scripts/sync-shared-results.mjs — this org's
@@ -211,7 +211,7 @@ jobs:
       # 2026-09-14) the two reconstructed Stage 2/3 migrations —
       # user_preferences/followed_countries and
       # notification_channels/alert_rules/telegram_pairing_tokens — see
-      # PLATFORM_ARCHITECTURE.md's 2026-09-14 Status entry for why these
+      # backlog doc-4 (was PLATFORM_ARCHITECTURE.md)'s 2026-09-14 Status entry for why these
       # exist as repo migrations now instead of only ever having been
       # MCP-applied. Idempotent (`create table if not exists`). This reusable
       # is the ONLY consumer of this project's `schema_migrations` across the

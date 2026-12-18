@@ -3,7 +3,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 // local-config — the per-org config broker.
 //
-// PLATFORM_ARCHITECTURE.md P4 / Workstream 1. An operator's local backend is a
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P4 / Workstream 1. An operator's local backend is a
 // pure read-only Upstash mirror (P2): it ships with no data-source keys and no
 // Upstash credential of its own. All it has after `worldmonitor-local login` is
 // a Supabase session for THIS org's project. It calls here with that session

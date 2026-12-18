@@ -1,3 +1,16 @@
+---
+id: doc-6
+title: TASKS (legacy open-work tracker)
+type: other
+created_date: '2026-12-18T12:35:00Z'
+updated_date: '2026-12-18T12:39:00Z'
+---
+> **Legacy document, moved here from `TASKS.md` on 2026-12-18** when Backlog.md was set up.
+> The content is unchanged except that references to other moved docs now name their backlog doc ids.
+> It has not been re-checked against the current code. Much of it describes the multi-tenant org
+> platform that decision-1 retires. Its open items have not yet been extracted into tasks; that is
+> tracked by the legacy-doc triage task (`backlog search "legacy process docs"`).
+
 # Open Work Tracker
 
 Single source of truth for deferred/flagged work that survived the public-product-surface and
@@ -134,6 +147,7 @@ which Model B doesn't change) OR be redone against v2.13.0 once it ships.
 > task state; Windows log → `~/.worldmonitor/local-api.log` (no `/tmp`). New
 > `scripts/release/install.ps1` (PowerShell mirror of `install.sh`).
 > `build-release-bundle.mjs` also emits `worldmonitor-local-<v>.zip` (via `ditto`, no `__MACOSX`)
+>
 > + its `.sha256`. VS Code ext `backendClient.startBackend()` uses `schtasks /run` on win32;
 > `panel.ts`/`extension.ts` drop "in the repo" wording. `INSTALL.md` split macOS / Windows.
 > **Windows path is NOT yet run on a real Windows machine** — operator has one to test on;
@@ -199,6 +213,7 @@ carries `dist/` + the sidecar + node deps to a machine without the full monorepo
 been developed and tested on ONE machine / ONE operator (`powerpro.led@gmail.com`).
 
 So "release" could mean any of:
+
   - **(a) Internal / self-host from source** — write an install doc, tag `v…`, `git push`, cut a
     GitHub release with notes. No packaging. Lowest effort; matches how it actually runs today.
   - **(b) GitHub release with a real artifact** — bundle sidecar + a built `dist/` (+ pinned deps)
@@ -243,6 +258,7 @@ data-pipeline review leads #1/#2/#5/#6). Four items remain, in priority order:
 > documented pre-existing port conflict); `tsc --noEmit` + `typecheck:api` + `tsconfig.gcp.json` clean;
 > `npm run build` succeeds; `verify-seed-envelope-parity.mjs` OK; per-seeder `test:data` suites green;
 > `sync-domains` 11/11; cross-source-signals suites 110/110.
+>
 >   - **Supabase refresh-token rotation — CONFIRMED ON, and handled (`7ace9db`).** Checked the project
 >     (`ixuezudybhjptisexgxx`, "BIOVITA_BOTANICS" org — the fork reuses that Supabase project) via the
 >     Management DB: `auth.refresh_tokens` = 132 rows / 14 sessions, 118 revoked, exactly one live
@@ -300,6 +316,7 @@ data-pipeline review leads #1/#2/#5/#6). Four items remain, in priority order:
 > root cause — the webview iframe delivers no working IntersectionObserver / scroll / resize
 > lifecycle at boot and `getBoundingClientRect()` reads a 0-height box that only recovers on a
 > manual resize — hitting four loading layers:
+>
 >   - `Panel.isNearViewport()` gated hydration **and ~50 `refreshScheduler` conditions** on a rect
 >     check that is always false in the embed → `if (isVsCodeEmbedRuntime()) return true;` after the
 >     `display:none`/`visibility:hidden` guards. Visibility gate, not an entitlement gate — every
@@ -339,6 +356,7 @@ failed → iframe had no session → `hasPremiumAccess()` false → premium pane
 **The fix:** `local-api-server.mjs` refreshes `session.json` on a timer. Pattern to mirror: the news
 digest warm-ping added in `0f493b5` (fire-and-forget block in the server's `start()`, right after the
 LLM-health warm). Roughly:
+
   - every ~45 min (before the 1h access-token expiry), if `readOperatorSession()` returns a session,
     `POST ${VITE_SUPABASE_URL||SUPABASE_URL}/auth/v1/token?grant_type=refresh_token` with
     `{ refresh_token }` in the body, headers `{ apikey: VITE_SUPABASE_PUBLISHABLE_KEY, Authorization:
@@ -408,6 +426,7 @@ its call site, and `GDELT_TONE_TOPICS` / `MAX_TONE_SIGNAL_AGE_MS` if then unused
   deal with, not ours to `git add` or delete.
 
 ### Verify-changes checklist (unchanged from FORTY-FIRST)
+
 `tsc --noEmit` (root + `tsconfig.api.json` + `tsconfig.gcp.json`), `npm run test:sidecar` (expect
 207/208 — the lone `service-status … EADDRINUSE` failure is a pre-existing port conflict with the
 running launchd backend, `git stash`-confirmed), `node scripts/verify-seed-envelope-parity.mjs`,
@@ -417,6 +436,7 @@ build:sidecar-handlers` then `worldmonitor-local restart` (the sidecar loads bun
 NOT `.ts` source).
 
 ### Machine state a cold agent inherits
+
 `com.worldmonitor.local-api` LaunchAgent installed + running (port 46123, `worldmonitor-local status`).
 `com.worldmonitor.local-sync` LaunchAgent also present (the freshness backstop). `~/.worldmonitor/`
 holds `local-api-token` + `session.json` (freshly re-logged-in this session, ~1h TTL — will expire
@@ -437,6 +457,7 @@ live-tested on this machine**. Commits on `main` (not pushed): `b5323c7` (llm-he
 `origin/main`.
 
 ### What shipped
+
 - **`scripts/worldmonitor-local.mjs`** — new CLI, `bin: worldmonitor-local`. `install` / `uninstall` /
   `run` / `restart` (machine plumbing: writes `~/.worldmonitor/local-api-token` 0600, installs a
   `com.worldmonitor.local-api` LaunchAgent, RunAtLoad + KeepAlive, running `local-api-server.mjs` with
@@ -461,6 +482,7 @@ live-tested on this machine**. Commits on `main` (not pushed): `b5323c7` (llm-he
   JSON); `install-local-sync-agent.sh` header notes it's now the backstop for when the backend is down.
 
 ### Verified — live, on this machine
+
 - `worldmonitor-local install` → LaunchAgent bootstrapped, backend on 46123, `RunAtLoad`+`KeepAlive`.
 - REST auth: no token → 401, file token → 200 real payload (`mode: tauri-sidecar`, `cloudFallback:
   false`). Backend launched by launchd with **no `LOCAL_API_TOKEN` in env** reads
@@ -487,6 +509,7 @@ live-tested on this machine**. Commits on `main` (not pushed): `b5323c7` (llm-he
   `tsc --noEmit` + esbuild clean.
 
 ### Still open
+
 1. ~~Final visual confirm of the dashboard in the GUI.~~ **DONE** — operator reloaded the VS Code
    window, the dashboard **fully rendered**. The `worldmonitor-local` MCP server also came live in the
    Claude Code session (41 tools); a real `get_chokepoint_status` call returned real mirror data and
@@ -634,13 +657,16 @@ see the FORTY-THIRD block above.)
   lands — they currently describe the extension spawning its own sidecar.
 
 ### Suggested entry point
+
 Read `sidecarProcess.ts` in full, the `/api/mcp` routing block in `local-api-server.mjs` (~line
 1658-1683), and `install-local-sync-agent.sh` (the launchd pattern to extend) before writing code.
 Confirm the token-persistence decision with the operator first — it's the one piece here that's a real
 design choice, not a mechanical extraction.
 
 ### Incidental work this session (uncommitted — not what the split refactor is about, but sitting in
+
 the working tree; a fresh session should either commit or fold these in)
+
 - `server/_shared/llm-health.ts`: `PROBE_TIMEOUT_MS` 2000ms → 5000ms. Fixed a confirmed-live bug — the
   probe timeout was too tight for this network's real round trip to `openrouter.ai` (measured 2.1s-3.8s
   via curl), causing false "unreachable" verdicts that silently skipped real OpenRouter calls for 60s at
@@ -660,6 +686,7 @@ the working tree; a fresh session should either commit or fold these in)
   session doesn't rediscover it from scratch.
 
 ### Still open, unrelated to this handoff
+
 FORTY-FIRST session's data-pipeline code review (block immediately below) was not started this session
 — operator redirected to live nitric debugging instead, then to this backend/dashboard split decision.
 Still the standing "next task" once the split above is scoped/done.
@@ -735,12 +762,14 @@ agent should be able to begin from here.
    a seeder-written (unprefixed) key WITHOUT `true`, which would prefix-miss in preview/dev.
 
 ### How to verify pipeline changes
+
 `tsc --noEmit` (root + `tsconfig.api.json` + `tsconfig.gcp.json`), `node scripts/enforce-sebuf-api-contract.mjs`,
 `node scripts/verify-seed-envelope-parity.mjs`, `npm run test:data` (has a ~21-suite pre-existing/flaky
 failure set — diff against a baseline, don't assume net-new). The per-seeder tests
 (`tests/*-seed.test.mjs`) and `tests/seed-utils*.test.mjs` cover the write path.
 
 ### Suggested entry point
+
 `/code-review high` on a scoped diff, or `/code-review ultra` for a multi-agent cloud pass over the
 pipeline files. There is no pending diff — this is a review of existing code, so the reviewer should
 target the paths above by path, e.g. `server/_shared/redis.ts`, `server/_shared/sidecar-cache.ts`,
@@ -811,7 +840,7 @@ Nothing from the handoff left open. 4 unrelated `.docx` files still sit untracke
    committed** (`nitric.yaml`, `scripts/loop-digest-notifications.mjs`).
 
 3. **`/api/gpsjam` 503 — not a new bug, a rediscovery.** Already diagnosed by a past session, documented
-   at TASKS.md's "twenty-ninth session" entry further below: `scripts/fetch-gpsjam.mjs` is an orphaned
+   at backlog doc-6 (was TASKS.md)'s "twenty-ninth session" entry further below: `scripts/fetch-gpsjam.mjs` is an orphaned
    seeder, scheduled nowhere — not in `nitric.yaml`, not in `gcp/scheduler`, no GitHub Actions workflow,
    **in production either**, confirmed by grep this session too. That session fixed 3 real bugs inside the
    script but never actually wired it to run anywhere, so any Redis reset (this session's Docker Desktop
@@ -1301,6 +1330,7 @@ direct Redis reads on both `climate:zone-normals:v1` and the cascading `climate:
 was tried again with a residential proxy and conclusively did NOT work (0/4 clean across 2 rounds) —
 closed as a dead lever, not left ambiguous. `consumerPrices*` went from a vague "needs new infra"
 note to a concretely-scoped, partially-executed plan (Postgres schema + migrations done, `DATABASE_URL`
+
 + hosting decision still needed from the operator). All commits are local-only, NOT pushed — same
 "ask before push" discipline as every prior session, operator hasn't been asked this exact question
 at close (see STILL OPEN item 1). The rest of this block below (session 36's original items,
@@ -2283,6 +2313,7 @@ total, 181 ok, 15 warn, 12 onDemandWarn, 0 staleContent, **24 crit**. Full crit/
 don't re-fetch as step one, start from this.
 
 **Already explained by prior sessions — don't re-diagnose these, they're expected**:
+
 - `acledIntel` EMPTY — ACLED blocked on account tier (Open, needs Research), not code. Don't re-test
   credentials (`session32_orphan_seeder_sweep.md`).
 - `gdeltIntel` EMPTY — GDELT self-rate-limits (429), expected to self-resolve on its own cron cycle
@@ -2291,6 +2322,7 @@ don't re-fetch as step one, start from this.
   is an unanswered **operator policy call**, don't implement unprompted (`jodi_seed_source_contracts.md`).
 
 **Not yet explained — genuinely open, good starting candidates**:
+
 - `consumerPrices{Overview,Categories,Movers,Spread,Freshness}` — all 5 EMPTY simultaneously, smells
   like one shared upstream/seeder problem rather than 5 independent ones.
 - `globalTendersCanadaBuys`, `globalTendersContractsFinder` — both `SEED_ERROR`.
@@ -2399,6 +2431,7 @@ only widen the non-GET branch. Verify against `bootstrap`/`gpsjam` (must stay 20
 (must go 503→200) in the same test pass.
 
 **2. Two remaining console entries are external/environmental, not local bugs — do not chase them:**
+
 - `GET /_vercel/insights/script.js` 404 — Vercel Web Analytics isn't present locally. Harmless.
 - `maps.worldmonitor.app` CORS block on `country-boundary-overrides.geojson` — that remote host replies
   `Access-Control-Allow-Origin: http://localhost:3000`, rejecting the `:46123` embed origin. It's the
@@ -2867,7 +2900,6 @@ simply not live in the sidecar** — and it will fail in a way that looks like t
   orphan — `seed-bundle-derived-signals.mjs:6` invokes it. Recording it so the next registry sweep does
   not "fix" it. (Same name-match trap as session 32.)
 
-
 **The chain**: Upstash Redis (production) / local Redis (dev) → `vscode-extension/sidecar/local-sync.mjs`
 → `vscode-extension/sidecar/local-cache.db` (`node:sqlite`, table `kv_cache`) → the sidecar's
 `local-api-server.mjs` → the VS Code dashboard. Read side also touches
@@ -2889,6 +2921,7 @@ columns `key, value, type, synced_at`), last written **Aug 17**:
 | `supply_chain:` | 3 | | | |
 
 **Concrete questions this baseline already raises** (all unverified — start here):
+
 1. **7 of 15 `SYNC_PREFIXES` have ZERO rows**: `market:`, `climate:`, `risk:`, `rss:`, `forecast:`,
    `theater-posture:` (hyphen — the underscore twin *did* sync), and `supply_chain:` at 3 rows looks
    truncated. Some may simply have had no Redis keys on Aug 17, but `rss:`, `market:` and `forecast:`
@@ -2919,7 +2952,6 @@ before testing for it; and `node --env-file` does not expand `${VAR}`.
 
 ---
 
-
 ## 🔀 HANDOFF (2026-08-20, THIRTIETH session end)
 
 **Scope**: picked up the twenty-ninth session's one open item (RSS panels never load) and resolved it,
@@ -2929,7 +2961,7 @@ Dashboard now renders news across all regional panels and the console's 429 floo
 cause below — none of them started.
 
 **Git state**: 0 commits (operator's standing manual-commit discipline held). Working tree:
-`M .env.example`, `M TASKS.md`, `M scripts/_proxy-utils.cjs`, `M scripts/ais-relay.cjs`,
+`M .env.example`, `M backlog doc-6 (was TASKS.md)`, `M scripts/_proxy-utils.cjs`, `M scripts/ais-relay.cjs`,
 `M scripts/fetch-gpsjam.mjs`, `M scripts/lib/supabase-admin.cjs`, `M server/_shared/direct-llm-quota.ts`,
 `M server/_shared/rate-limit.ts`, `M server/_shared/supabase-admin.ts`, `M server/gateway.ts`,
 `M server/worldmonitor/news/v1/list-feed-digest.ts`, `M vscode-extension/sidecar/local-sync.mjs`,
@@ -2972,6 +3004,7 @@ mangled with no error at all. That is why the fix is to **remove** the decode ra
 `try/catch` — a catch stops the crash but leaves the corruption.
 
 **Proof the membrane already decodes** (so removing it is safe, not a guess):
+
 - Structural: in the same SDK function, **headers and path params are not decoded** — only query
   params were. If values arrived raw, all three would need decoding.
 - Empirical, post-patch: `?title=a%2520b` → `a%20b` (correct, single decode) while an ordinary
@@ -2998,7 +3031,6 @@ remembering as a probe point, not a fix point.
 
 <details>
 <summary>Original triage (kept for the trail)</summary>
-
 
 **The browser reports CORS; the truth is a 500.** The error response carries no
 `Access-Control-Allow-Origin` because the request dies **before any repo code runs**, so the gateway
@@ -3051,6 +3083,7 @@ either path rewrites test semantics — which made it worth choosing the destina
 
 **The footprint was much larger than "one module"** — worth recording, because a grep for `umami`
 only in `src/` would have missed most of it:
+
 - `src/services/analytics.ts` — Umami transport removed (script loader, queue, retry ladder,
   `window.umami` beacon, the hardcoded production `data-website-id`). **The facade is kept**: ~40
   modules import it, and the file already used "keep the function, empty the body" for a dozen
@@ -3084,6 +3117,7 @@ unchanged. 33 test files touching the changed modules were run; the only failure
 confirmed **pre-existing** by a full `git stash` A/B against clean HEAD.
 
 **Deliberately left in place** (flagged, not decided):
+
 - The `data-thread-open` / `data-country` / `data-severity` / `data-followed` attributes still
   stamped on magazine source-links. They now have no consumer, but removing them cascades into the
   recipient-watchlist "followed" computation, which is real product logic with its own tests.
@@ -3100,7 +3134,6 @@ via `git stash` A/B — **the production build is currently broken on a clean tr
 
 <details>
 <summary>Original triage (kept for the trail)</summary>
-
 
 Cosmetic, self-inflicted by de-branding. `src/services/analytics.ts:13` builds
 ``UMAMI_SCRIPT_SRC = `${ABACUS_ORIGIN}/script.js` ``, and `ABACUS_ORIGIN` derives from
@@ -3141,6 +3174,7 @@ proof of a working pipeline** — "data is in Redis" and "something keeps puttin
 different claims, and only the second keeps a panel alive.
 
 **Fixed durably** (not just re-seeded):
+
 - Both seeders added to `scripts/railway-services.json` (`nixpacks-root-repo`, with `requiredEnv`).
 - Cadences added in `gcp/scheduler/main.ts`, each following the repo's TTL = 6x-interval rule:
   `seed-economy` **hourly** (`STRESS_INDEX_TTL` 21600 = 6h, same TTL/cadence as `seed-forecasts`),
@@ -3172,7 +3206,6 @@ symbols" is correct behaviour for an empty watchlist, not missing data.
 
 <details>
 <summary>Original triage (kept for the trail — note it misidentified both datasets)</summary>
-
 
 Verified what is actually in Redis for each — this is the part that saves the next agent an hour:
 
@@ -3206,6 +3239,7 @@ faithfully passing upstream status through, and both hosts are correctly allowli
 
 **Fixed by replacing the URLs (names left untouched — feed names are keys in
 `shared/source-provenance-declarations.ts` and the parity test)**:
+
 - News24 → `news.google.com/rss/search?q=site:news24.com+when:1d&hl=en-ZA&gl=ZA&ceid=ZA:en`, in
   **both** `src/config/feeds.ts` and `server/worldmonitor/news/v1/_feeds.ts` (via `gnLocale`). Both
   sides were required: `News24` is not in the parity test's `KNOWN_DRIFTS`, so changing only the
@@ -3233,7 +3267,6 @@ Note: `feeds.news24.com` deliberately remains in the three `rss-allowed-domains`
 entry for a host we no longer request is harmless, and removing it risks the relay-only/allowlist
 parity invariant asserted in `api/rss-proxy.test.mjs`.
 
-
 </details>
 
 ---
@@ -3256,6 +3289,7 @@ CSRF crumb plus the cookie the crumb is bound to. **Not IP-related** — identic
 IP and through `PROXY_URL`, so the existing proxy fallback could never fix it, and the code comment in
 `ais-relay.cjs` blaming "Railway container IPs" was wrong (corrected in place). Session 26 diagnosed
 this and left it unfixed; now implemented in **both** places that call the endpoint:
+
 - `server/worldmonitor/market/v1/analyze-stock.ts` — a cached crumb session (30 min TTL, concurrent
   misses coalesced, one refresh-and-retry on a 401).
 - `scripts/ais-relay.cjs` — same flow in the relay's CJS style; the cookie is now also threaded into
@@ -3302,7 +3336,6 @@ becomes noisy, either raise that budget for this host or pre-warm the feed.
 
 ---
 
-
 ### F. [RESOLVED 2026-08-21] 贸易政策 (Trade Policy / WTO) — two more orphaned seeders
 
 `trade:*` and `comtrade:*` held **zero** keys, so the panel's "WTO data temporarily unavailable /
@@ -3348,6 +3381,7 @@ composing" is the fallback for "no brief exists", not evidence anything is in fl
 this session whose empty state asserts a cause it never checked.)
 
 **Ruled out, in order** — worth recording so nobody re-walks it:
+
 - `BRIEF_URL_SIGNING_SECRET` — **set**. (It gates compose entirely; a missing secret logs a loud
   error and returns `composeFailed: 1`.)
 - `BRIEF_COMPOSE_ENABLED` — absent from `.env`, which **means enabled**: the code is
@@ -3361,6 +3395,7 @@ this session whose empty state asserts a cause it never checked.)
   had 0 rows — these features have never been exercised in this fork).
 
 **What actually unblocks it** (operator action):
+
 1. Settings → Notifications → digest mode → **Daily digest** (writes the `alert_rules` row via
    `setDigestSettings`).
 2. Then run `node --env-file=.env scripts/seed-digest-notifications.mjs`, or restart nitric.
@@ -3389,7 +3424,6 @@ control (`<select id="usDigestMode">`). Telling an operator to "set digest mode"
 for a label that does not exist.
 
 ---
-
 
 ### H. [RESOLVED 2026-08-21] Settings → Notifications discarded changes on reopen — read/write variant mismatch
 
@@ -3437,7 +3471,6 @@ honest witness.
 
 ---
 
-
 ## TRAPS CONFIRMED THIS SESSION — read before touching anything
 
 1. **`api/*/v1/[rpc].js` are stale 1.5 MB bundles, but they are NOT what runs.**
@@ -3477,7 +3510,7 @@ Restart nitric after any `.env` change; Vite only needs a restart for `VITE_`-pr
 ## 🔀 HANDOFF (2026-08-20, twenty-ninth session end) — read this first, supersedes every block below
 
 **Git state**: 0 commits (operator's standing "commit manually" discipline held). Working tree carries
-everything from sessions 26-28 plus this session's: `M .env.example`, `M TASKS.md`,
+everything from sessions 26-28 plus this session's: `M .env.example`, `M backlog doc-6 (was TASKS.md)`,
 `M scripts/fetch-gpsjam.mjs`, `M scripts/lib/supabase-admin.cjs`, `M server/_shared/supabase-admin.ts`,
 `?? docker-compose.dev.yml`, `?? docker/`, plus the thirtieth session's `M scripts/ais-relay.cjs` and
 `M scripts/_proxy-utils.cjs`. `.env` also changed (gitignored). `npx tsc --noEmit` clean on all three
@@ -3526,6 +3559,7 @@ so no repeat same things for every single operator?"* — correct instinct; the 
 list was wrong.
 
 **What already existed (no change needed):**
+
 1. **LLM output is cached, content-keyed.** `summarize-article` wraps its model call in
    `cachedFetchJsonWithMeta(cacheKey, CACHE_TTL_SECONDS=86400)`; the key comes from
    `src/utils/summary-cache-key.ts`, self-described as *"the canonical cache-key builder shared by both
@@ -3639,6 +3673,7 @@ fell into the same `if (!text)` branch as a genuinely-dead one and was written a
 300s, so both expired together and each run restarted from the same truncated state.
 
 **Fixes applied** (operator chose "env-tunable timeouts + stop caching aborts"):
+
 1. `FEED_TIMEOUT_MS`, `OVERALL_DEADLINE_MS`, `DIGEST_RESPONSE_TIMEOUT_MS` are now read via a new
    `envPositiveInt()` helper from `NEWS_FEED_TIMEOUT_MS` / `NEWS_DIGEST_DEADLINE_MS` /
    `NEWS_DIGEST_RESPONSE_TIMEOUT_MS`. **Production defaults are unchanged** — unset means today's
@@ -3838,6 +3873,7 @@ query-param wiping and left comments saying "PKCE `?code=`". The payload was in 
 Generalizable lesson: confirm the payload's actual shape ON THE WIRE before assuming which branch is live.
 
 Fixes (all typechecked, `tests/urlState.test.mts` 21/21 green):
+
 - `withPreservedFragment()` in `src/utils/urlState.ts` (exported via `src/utils/index.ts`). Assigns `.hash`
   rather than concatenating, so it normalizes a missing `#` AND replaces an existing fragment —
   deliberate, because `buildMapUrl` does NOT strip fragments (a test proved my initial assumption wrong).
@@ -4126,6 +4162,7 @@ tried since has fixed anything), lands back on `localhost:3000` at the exact pre
 still shows "登录以解锁" (locked).
 
 **Ruled out, with direct evidence — do not re-investigate these**:
+
 - Server-side session verification (item 4 above) — curl-confirmed working in isolation.
 - Server-side OAuth completion itself — queried Supabase's own `auth_logs` directly via the Supabase
   MCP tools (`mcp__claude_ai_Supabase__query_logs`, project `ixuezudybhjptisexgxx`): **every single
@@ -4150,6 +4187,7 @@ still shows "登录以解锁" (locked).
   losing the OAuth response.
 
 **Not yet tried — concrete next steps, roughly in order**:
+
 - Confirm Vite actually picked up item 5's fix (HMR of `event-handlers.ts`/`urlState.ts` vs. needing
   a full hard reload) before concluding it's insufficient rather than just not yet live.
 - The "no consent screen" detail was talked past rather than confirmed — check with Network tab
@@ -4175,6 +4213,7 @@ still shows "登录以解锁" (locked).
   in a way that could be masking the real state.
 
 **Credentials/config added this session, all in local `.env` (gitignored)**:
+
 - `WM_SESSION_SECRET` — random, `openssl rand -hex 32`, operator-approved (item 1).
 - `SUPABASE_JWT_PUBLIC_JWK` — the project's real public ES256 signing key, operator-supplied from the
   Supabase dashboard (item 4). Old `SUPABASE_JWT_SECRET` line replaced, not left dangling.
@@ -4185,6 +4224,7 @@ still shows "登录以解锁" (locked).
   there, `localhost:3000` is correct for local dev right now).
 
 **Still open, in priority order for the next session**:
+
 - **The browser-login symptom above — top priority, this is what the operator actually asked for.**
 - Everything from the twenty-sixth session's handoff below is untouched and still open (APP_DOMAIN/
   API_BASE_URL gap for seed scripts, Yahoo Finance crumb flow, `military:bases` coverage, untriaged
@@ -4206,7 +4246,7 @@ unexpectedly.
 **Git state**: `main` and `origin/main` are in sync (0 ahead, 0 behind) — this session made ZERO
 commits. **13 files changed in the working tree, nothing staged/committed**, per this repo's
 standing discipline (operator commits/pushes manually — don't do it unprompted). Full list:
-`.env.example`, `TASKS.md`, `api/health.js`, `scripts/ais-relay.cjs`,
+`.env.example`, `backlog doc-6 (was TASKS.md)`, `api/health.js`, `scripts/ais-relay.cjs`,
 `scripts/seed-bundle-derived-signals.mjs`, `scripts/seed-infra.mjs` (deleted),
 `scripts/seed-insights.mjs`, `scripts/seed-military-maritime-news.mjs`,
 `scripts/seed-service-statuses.mjs`, `server/gateway.ts`, `tests/health-classify.test.mjs`,
@@ -4229,6 +4269,7 @@ and explicitly kill survivors before restarting, or you'll end up running two ge
 service at once.
 
 **Credentials added this session (all live in local `.env`, verified working before use)**:
+
 - `WORLDMONITOR_RELAY_KEY` — self-generated (`openssl rand -hex 32`), NOT a `WORLDMONITOR_VALID_KEYS`
   entry (dedicated relay↔gateway secret, least-privilege — see `server/gateway.ts`'s
   `isRelayWarmPingRequest`).
@@ -4240,6 +4281,7 @@ service at once.
   all 3 Cloudflare Radar endpoint groups the `internet-outages` seed needs before use.
 
 **Resolved this session, in order** (numbers refer to items further down this file):
+
 1. **`WORLDMONITOR_RELAY_KEY`** (top "Still open" bullet from the prior handoff) — generated, wired,
    verified via live log (`[Relay] WORLDMONITOR_RELAY_KEY configured`). Also fixed 5 stale comment
    sites across `.env.example` + 4 seed scripts that documented the old, wrong "reuse a
@@ -4289,6 +4331,7 @@ service at once.
    failures introduced. `npx tsc --noEmit` clean throughout.
 
 **Still open, in priority order for the next session**:
+
 - **APP_DOMAIN/API_BASE_URL gap (item 3 above)** — arguably the highest-leverage item now: until a
   local `API_BASE_URL` override + reachable local gateway address exists, NO seed script's RPC-call
   behavior can be verified against this fork's own code, only against upstream production. This
@@ -4336,6 +4379,7 @@ through a Python `Counter` on normalized `msg` text before triaging rather than 
 
 **Resolved this session** (5 commits `1d3fa0f`..`24b94d2` — see each item's full writeup below for
 what was actually done, this is just the index; numbers refer to the fix-list items further down):
+
 - Fix-list items 1-2 (former "P1"s) reclassified — not empty production, root-caused differently.
 - Fix-list item 3, `military:bases` R2 bucket, populated with a real (if smaller-than-intended)
   dataset.
@@ -4345,6 +4389,7 @@ what was actually done, this is just the index; numbers refer to the fix-list it
 - Fix-list item 4, Groq model 404s, fixed across all 7 live call sites, `GROQ_MODEL` env var added.
 
 **Still open, in priority order for the next session**:
+
 - ~~`WORLDMONITOR_RELAY_KEY` unset~~ — **resolved (2026-08-19, twenty-sixth session)**: generated a
   dedicated random secret (`openssl rand -hex 32`, NOT a `WORLDMONITOR_VALID_KEYS` entry — see
   `server/gateway.ts`'s `isRelayWarmPingRequest`), set in local `.env`, restarted `nitric start`
@@ -4386,6 +4431,7 @@ individually.** While debugging the live `nitric start` log (see item 2's writeu
 `Counter` over 8.5h of `.nitric/services.log` surfaced several recurring errors that were *not*
 investigated this session (all effort went to items 1-4 above). Rough frequency, in one 8.5h
 window, most-frequent first:
+
 - ~~`[Sector] Yahoo quoteSummary <TICKER> HTTP 401`~~ — **fully diagnosed (2026-08-19, twenty-sixth
   session) after TWO rounds of investigation, both partially wrong before real testing settled it —
   see the correction trail below, it's a useful cautionary example.**
@@ -4619,6 +4665,7 @@ still open, and any "deployed on Railway" framing inside them is stale.
 Ask the operator for these (a var being unset in this local `.env` may or may not be set wherever
 this eventually deploys — check before assuming either way, and don't assume Railway has it, that
 platform is abandoned):
+
 - `CLOUDFLARE_API_TOKEN` — blocks `internet-outages` (item 5)
 - `WINDY_API_KEY` — blocks `webcams` (item 5)
 - `WORLDMONITOR_RELAY_KEY` — blocks local verification of `insights`/`infra`/`service-statuses`
@@ -4773,6 +4820,7 @@ account at all.** This surfaced because `bundle-regional`'s run this session log
 
 **Blast radius — both literals are hardcoded (not read from an env var) in 9 files**, split across
 live-request-path server code and seed/relay scripts:
+
 - `server/_shared/llm.ts:96` — **live API path**: `groq` is 3rd in the `['ollama', 'openrouter',
   'groq', 'generic']` chain (`PROVIDER_CHAIN`), used by chat/summarize/deduction endpoints as the
   free-tier outage fallback
@@ -4872,6 +4920,7 @@ the same local-throttle non-issue**: unlike category 8's finding (where only a *
 timeout was reproduced locally, and the production key itself was healthy), here **both canonical
 outputs were already completely absent in production BEFORE this session touched anything** —
 confirmed via `EXISTS`/`TTL` both before and after the run (still `0`/`-2`). Both keys sit on:
+
 - an **actively deployed** vehicle (`seed-bundle-derived-signals` has its own Railway
   `nixpacks-root-scripts` service, confirmed in `scripts/railway-services.json` — not an orphan
   like several category 9/10 findings)
@@ -4943,6 +4992,7 @@ the map choropleth, and `CountryDeepDivePanel` all consume it. `seed-bundle-resi
 (`scripts/railway-services.json`, nixpacks-root-scripts).
 
 **Independently corroborated three times** by the validation bundle, which is entirely downstream:
+
 - External-Benchmark: "No ranking data in Redis … cold start after cache key bump" → graceful skip
 - Outcome-Backtest: "only **0/196** scores in Redis — scores seeder likely hasn't run yet" → skip
 - Sensitivity-Suite: "Only 0 countries scored (need >= 20)" → **FATAL exit 1**
@@ -5057,6 +5107,7 @@ regional-briefs 213.
 | `news:digest` | **ABSENT** | — | `news:digest*` → **0 keys** ⚠️ |
 
 ⚠️ **Two pre-identified problem areas — start here, they are where the value is.**
+
 1. **`regulatory-actions` produces nothing in production**: meta absent AND zero keys in the whole
    `regulatory:*` namespace. Needs no credentials (see below), so it should be directly runnable
    and diagnosable locally — the best first target in this category.
@@ -5072,6 +5123,7 @@ regional-briefs 213.
 Only `regulatory:*` and `news:digest*` are genuinely empty.
 
 **Credential pre-flight (checked 2026-08-18):**
+
 - **5 of 7 need no env beyond Redis** — `regional-briefs`, `regional-snapshots`, `regulatory-actions`,
   `research`, `displacement-summary` reference no `process.env.*` of their own. These should run
   clean with the standard `node --env-file=.env scripts/seed-<name>.mjs`.
@@ -5090,6 +5142,7 @@ Only `regulatory:*` and `news:digest*` are genuinely empty.
   path should work on Groq alone.
 
 **Bundle coverage is scattered — these 7 are NOT one tidy bundle:**
+
 - `seed-bundle-regional.mjs` = `regional-snapshots` (always) + `regional-briefs` (weekly, skipped if
   the brief meta is younger than 6.5 days — it is **4.9d** now, so expect a SKIP). Railway cron 6h.
   **Structural caveat worth knowing**: it imports both sub-seeders **in-process**, not via
@@ -5157,6 +5210,7 @@ Only `regulatory:*` and `news:digest*` are genuinely empty.
    2026-08-18. If you resume on the same day, expect rate-limit warnings that are **not** bugs.
 
 ### What changed this session
+
 Two credentials added and verified (`FINNHUB_API_KEY`, `ALPHA_VANTAGE_API_KEY`), category 7 fully
 executed (21/21 scripts), **6 fixes applied** (see "✅ FIXES APPLIED"), **7 items deferred** (see
 "⛔ CANNOT FIX HERE"), and **one earlier handoff claim corrected** — `seed-forecasts` does *not*
@@ -5196,6 +5250,7 @@ is an operator decision.
 healthy (PID 77333, all 7 long-running services up).
 
 **Open decisions waiting on the operator** (none block category 7):
+
 - Commit / push the 11 files.
 - `pnpm add resend` — undeclared dep; `seed-digest-notifications` can never start without it.
 - Add `IRAN_EVENTS_ENABLED=false` to `.env` — `publish-bootstrap-tiers` has published nothing for 8+ days.
@@ -5240,6 +5295,7 @@ be trusted as upstream problems: `ember-electricity` (category 1 — its blocker
 
 13 scripts covered by **9 runs**, because bundles spawn their component scripts as subprocesses.
 Three ordering facts worth reusing for later categories:
+
 - **The lock is `seed-lock:<domain>:<resource>`**, not `seed-lock:<domain>` (`_seed-utils.mjs:1608`)
   — finer-grained than earlier handoffs imply. All 9 `runSeed` users here had distinct pairs, so
   the only real collision risk is a bundle against the components it spawns. Bundles therefore ran
@@ -5290,6 +5346,7 @@ status: 'ok'}` — reporting healthy while having published nothing, and invisib
 monitoring precisely because it claimed OK.
 
 **Root cause, in two independent layers:**
+
 1. **Credential gap** — `COMTRADE_API_KEYS` is unset, so `usePublicApi` selects
    `comtradeapi.un.org/public/v1/preview/...`. Reproduced directly: that endpoint returns
    **HTTP 200 `{"count":0,"data":[],"error":""}`** for every keyless variant tried, and HTTP 500
@@ -5394,6 +5451,7 @@ quota). All three added to `.env` and **verified by direct API reproduction**, n
 the seeders: WTO `GET /timeseries/v1/reporters` -> 200, 288 reporters; Exa `POST /search` -> 200.
 
 **Credential re-runs — the two dark sources are now LIVE in Redis:**
+
 - `bigmac` — rc=0, **47 records**, `economic:bigmac:v1` now `exists=1` (was 0).
 - `grocery-basket` — rc=0, **24 records**, `economic:grocery-basket:v1` now `exists=1` (was 0).
 - `supply-chain-trade` — ✅ rc=0 in **16.5 min** (993858ms), 9 records verified. WTO now doing real
@@ -5514,6 +5572,7 @@ names are present via `pgrep -P <nitric pid>`, not just a raw child count** (a r
 legitimately as the one-shot bundles finish).
 
 **Three errors the restart made visible (all pre-existing, none caused by it):**
+
 1. `seed-digest-notifications` — crashes instantly with `Cannot find module 'resend'`. Confirmed
    `resend` is **not in `package.json`** and not in `node_modules`, so this service can never start.
    Fix would be `pnpm add resend` — NOT done, it is a dependency change and the operator's call.
@@ -5548,6 +5607,7 @@ Only the bundle-vs-its-own-8-components can collide, so keep the bundle out of a
 
 **⚠️ Real dependency chain — run these four IN THIS ORDER, last:**
 `commodity-quotes` → `forecasts` → `forecast-resolutions` → `forecast-bets`
+
 - `forecast-resolutions` reads `forecast:predictions:history:v1` (from `forecasts`) and
   `market:commodities-bootstrap:v1` (from `commodity-quotes`), and writes `forecast:resolutions:v1`
   + `forecast:scorecard:v1`.
@@ -5561,6 +5621,7 @@ run, go back and test `recall-benchmark` — that closes the last open category-
 (`seed-insights.mjs` in category 9 writes the same key.)
 
 **Credential pre-flight for category 7** (checked 2026-08-18):
+
 - `FINNHUB_API_KEY` — ✅ **SET 2026-08-18** (`.env:60`), operator-supplied. Live-verified against
   all four endpoints the repo calls, on both auth forms (`?token=` and the `X-Finnhub-Token`
   header that `scripts/ais-relay.cjs:2124` uses): `/quote`, `/search`, `/calendar/earnings`,
@@ -5609,6 +5670,7 @@ volume for one full category-7 pass:
 **3 of those ~18 are guaranteed-useless bulk calls.** A single pass fits in 25/day only if it is
 not repeated. If a rerun is needed the same day, expect `json.Information` rate-limit warnings and
 AV-sourced rows to silently vanish — **do not log that as a seeder bug**, check the quota first.
+
 - `INFOWAY_API_KEY` — ✅ set. Expect `market-quotes` and `earnings-calendar` to run degraded rather
   than fail outright; confirm against `seed-meta` before calling either a bug.
 
@@ -5752,6 +5814,7 @@ row, and the empty Map is indistinguishable from "no data". One AV call silently
 
 The category-7 pre-analysis claimed running `forecasts` would retroactively unblock category 3's
 `recall-benchmark`. **That is false and should not be retried.** Verified this session:
+
 - `scripts/seed-forecasts.mjs:370` is an entry in the array of **input keys to READ**, sitting
   among `news:insights:v1`, `unrest:events:v1`, etc. Line 952 just assigns the parsed value
   (`newsDigest: parsedByKey[...]`). Both are **reads**.
@@ -5867,6 +5930,7 @@ local network throttle, verified against production `seed-meta` — not a bug.
 
 **Resume point: category 8** — categories 1–7 done (**127 of 156 scripts**). Do not restart from
 category 1. Carry forward into category 8:
+
 1. Re-verify repo state first; do not trust these numbers.
 2. Read the network caveat — Finnhub and Cloudflare are fast here; nearly everything else is
    6-10 KB/s. Check `seed-meta:<domain>:<resource>` for a recent production success before calling
@@ -5881,7 +5945,7 @@ category 1. Carry forward into category 8:
 **Repo state**: `main` is **6 commits ahead of `origin/main`, 0 behind** (re-verified via `git
 fetch` + `git rev-list --left-right --count` this session — don't trust an older number blindly).
 **6 files uncommitted** *(as of session 20 — ALL COMMITTED in session 23, see the top block)*, all from this session, holding for explicit go-ahead per this repo's
-standing discipline: `TASKS.md` (this handoff), `scripts/seed-iea-oil-stocks.mjs` +
+standing discipline: `backlog doc-6 (was TASKS.md)` (this handoff), `scripts/seed-iea-oil-stocks.mjs` +
 `tests/seed-extra-key-leak-guard.test.mjs` (fix #1), `scripts/seed-ucdp-events.mjs` (fix #2),
 `scripts/seed-defense-patents.mjs` + `scripts/_defense-patents-source.mjs` (fix #3). `.env` and
 `.env.example` also changed (several new credential lines in `.env`, gitignored, not part of any
@@ -6076,6 +6140,7 @@ restart from category 1.
 
 **Both pieces of work the eighteenth session left uncommitted are now committed** (operator's
 explicit go-ahead this session, "let's commit first"):
+
 - `1634654` — the Live News/Live Webcams panel removal + Discord footer widget removal described
   in the eighteenth-session block just below. Verified via a fresh `git stash` A/B before
   committing: typecheck clean; test:data 40 vs 39 baseline failures, and the one delta
@@ -6092,6 +6157,7 @@ feature — the `windy-webcams` panel, still registered in a mission preset, laz
 load-bearing. Corrected in Claude memory (`vscode_live_news_debugging_session.md`) this session.
 
 **Actually completed this session (commit `754916f`):**
+
 - Deleted `api/youtube/live.js`, `api/youtube/embed.js` (+ test) — confirmed dead Vercel edge
   routes, nothing in `src/` calls them post-removal. Dropped their `api-route-exceptions.json`
   entries and their generated registrations in `gcp/api/routes.generated.ts` (regenerated via
@@ -6107,6 +6173,7 @@ load-bearing. Corrected in Claude memory (`vscode_live_news_debugging_session.md
   touched files (1 pre-existing unrelated warning from an Aug-10 commit, untouched by this diff).
 
 **Still deliberately deferred, now for a real reason (not just "didn't get to it"):**
+
 - `server/worldmonitor/aviation/v1/get-youtube-live-stream-info.ts` + its `.proto` and
   `src/generated/**/aviation/**` code — a genuinely dead sebuf-generated RPC (no frontend caller
   found), discovered this session. Removing it needs `buf`/`sebuf` codegen tooling (`buf` isn't
@@ -6215,6 +6282,7 @@ new regressions). Typecheck, biome lint, and `npm run build` all clean. Full det
 file touched and why, in memory `vscode_live_news_debugging_session.md`.
 
 **Deliberately deferred, not forgotten — flagged for whenever backend cleanup is wanted:**
+
 - Production Vercel routes `api/youtube/live.js`, `api/youtube/embed.js` are now unreachable dead
   code (nothing calls them anymore).
 - `api/webcam/v1/[rpc].js` (35,751 lines, sebuf-codegen-generated) plus its generated client/server
@@ -6311,6 +6379,7 @@ restart from category 1:
   belongs elsewhere once you're actually reading it.
 
 **Grounded facts, still accurate:**
+
 - `ls scripts/seed-*.mjs | wc -l` → **156 files**. 17 are `seed-bundle-*.mjs` (aggregate multiple
   sources per script) — testing a bundle exercises all its underlying sources at once, so treat
   bundles as a checkpoint that covers several individual entries below, not a fully separate item.
@@ -6463,7 +6532,7 @@ each one individually before excluding it, not pattern-matched away.
 **Verified**: `tsc --noEmit` clean; `npm run docs:check` clean (23 doc claims match code);
 `npm run sync:domain-literals:check` clean transition (8 blocked files → 6, all still correctly
 domain-blocked); `npm run sync:csp-hashes:check` clean (1 file now, was 3); `markdownlint-cli2` on
-`README.md`/`ARCHITECTURE.md` clean (pre-existing unrelated `TASKS.md` lint errors, not touched);
+`README.md`/`ARCHITECTURE.md` clean (pre-existing unrelated `backlog doc-6 (was TASKS.md)` lint errors, not touched);
 full `npm run test:data` (13,792 tests) — same 7 pre-existing failing suites as the unmodified
 baseline (confirmed via `git stash` A/B on the ones not already known-pre-existing from earlier
 sessions), zero new failures. One stray unrelated `src/main.ts` quote-style reformat surfaced by a
@@ -6803,7 +6872,7 @@ literals; the exclusions matter as much as the migration:**
 (0 errors throughout), real `npm run build` (confirmed the right dist chunks appear/disappear at
 each removal step), `docs:check` (fixed 3 rounds of stale component/service counts in
 `AGENTS.md`/`CONTRIBUTING.md` as files were deleted), `lint:md` (clean except the same 4
-pre-existing `TASKS.md` formatting errors, present before this session and untouched by it),
+pre-existing `backlog doc-6 (was TASKS.md)` formatting errors, present before this session and untouched by it),
 `sync:domain-config:check` / `sync:domain-literals:check` (clean — the latter's stale-file report
 is unchanged from before this session: `vercel.json`, `docker/nginx-security-headers.conf`,
 `docker/nginx.conf`, `public/wm-widget-sandbox.html`, `index.html`,
@@ -6834,7 +6903,7 @@ inventories + 4 explicit operator decisions, then execution deferred to a fresh 
 ("let's transfer to next new session's agent") — READ THIS BEFORE STARTING WORK ON DOMAIN
 LITERALS OR ANY FURTHER SAAS-SURFACE REMOVAL, the decisions below are already made, don't
 re-ask.** Full plan detail lives at `/Users/john/.claude/plans/dreamy-stargazing-dove.md` (local,
-not git-tracked, may not survive to a new machine/session — this TASKS.md entry is the durable
+not git-tracked, may not survive to a new machine/session — this backlog doc-6 (was TASKS.md) entry is the durable
 copy, treat it as authoritative if the two ever disagree).
 
 **Why**: operator looked at the result of the Tauri/CLI/CORS-Worker/agent-discovery removal
@@ -7049,7 +7118,7 @@ the premise at face value) — see the table this session worked out:
       ~9 doc/comment mentions also updated for consistency (`AGENTS.md`, `ARCHITECTURE.md` — both
       tree diagrams too, `vscode-extension/README.md`, `vscode-extension/package.json`,
       `vscode-extension/esbuild.js`, `server/_shared/sidecar-cache.ts`, the moved
-      `local-sync.mjs`'s own self-reference). **Deliberately left alone**: `TASKS.md`'s own older
+      `local-sync.mjs`'s own self-reference). **Deliberately left alone**: `backlog doc-6 (was TASKS.md)`'s own older
       entries (historical record, not rewritten) and `.github/workflows/build-desktop.yml`'s
       `test -f src-tauri/sidecar/node/node[.exe]` checks (correct as-is — `node/` didn't move).
       **Verified**: all 3 moved `.mjs` files pass `node --check`; `npm run sync:domain-config:check`
@@ -7252,6 +7321,7 @@ from server-side `APP_DOMAIN`) so every browser file imports one place instead o
 
 **2 real, live pre-existing bugs found and fixed along the way, with explicit operator go-ahead
 ("Fix now, same session")**:
+
 - [x] **13+ files hardcoded `koala73/worldmonitor` as the canonical GitHub repo** instead of the
       real `origin` remote (`powerpro-led/worldmonitor`) — same discrepancy already flagged (not
       fixed) during Stage 1's Tier-1 scoping (`cli/package.json` was one of the 13, covered by the
@@ -7265,6 +7335,7 @@ from server-side `APP_DOMAIN`) so every browser file imports one place instead o
 
 **Verification found and fixed 2 real regressions**, both confirmed via the `git stash` A/B
 methodology (40-failure baseline, compared by failure *name* not count):
+
 - [x] **`Dockerfile.digest-notifications` was missing `COPY` lines** for the two new domain-config
       dependency files (`scripts/_domain-config.mjs`, imported by `seed-digest-notifications.mjs`;
       `shared/domain-config.js`, imported transitively via `brief-render.js`) — guarded by
@@ -7433,6 +7504,7 @@ real infra** — the Tier breakdown and file counts immediately below predate bo
 infra-provisioning decisions in this "Needed before any code changes" list.
 
 **Needed before any code changes** (operator/infra decisions, not something to guess at):
+
 1. The new domain name itself (registered + DNS-controllable).
 2. A new Vercel project provisioned under it.
 3. A new Cloudflare zone + Worker route provisioned under it (mirrors the current
@@ -7459,6 +7531,7 @@ infra-provisioning decisions in this "Needed before any code changes" list.
 
 **Risk-tiered breakdown of the 339 files** (sampled, not individually read — a real pass would
 re-verify each before touching):
+
 - **Tier 1 — real infra identity, each needs its own explicit decision** (~6 files): `vercel.json`,
   `workers/api-cors-preflight/wrangler.toml` + `src/index.js`, `src-tauri/tauri.conf.json`,
   `shared/hapi-app-identifier.json`, `cli/package.json` (npm package literally named
@@ -7917,7 +7990,7 @@ Commits not yet made — pending operator go-ahead alongside the push, per stand
       branch), `src/services/trade/index.ts` (2 sites — `fetchTariffTrends` and
       `fetchComtradeFlows`, one more than the original 4-file/1-line-each estimate since that file
       had two call sites). Confirmed zero remaining references repo-wide after
-      (`grep -rl IS_EMBEDDED_PREVIEW` clean outside `TASKS.md`'s own history text and
+      (`grep -rl IS_EMBEDDED_PREVIEW` clean outside `backlog doc-6 (was TASKS.md)`'s own history text and
       `src-tauri/target/` build artifacts). 96/96 tests pass across
       `regional-intelligence-board.test.mts` + `trade-policy-tariffs.test.mjs` +
       `country-intel-brief-sources.test.mjs` + `premium-paths-guard.test.mts`.

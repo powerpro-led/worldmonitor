@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { main } from '../scripts/sync-shared-results.mjs';
 
 // scripts/sync-shared-results.mjs — the per-org shared→org bridge for
-// centralized seeders (CROSS_ORG_SHARED_DATA_PROPOSAL.md session 3). Unlike
+// centralized seeders (backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md) session 3). Unlike
 // sync-ais-results.mjs's blind poll on 2 hardcoded keys, this walks the
 // shared store's sync:changelog stream from a persisted cursor and mirrors
 // only what changed. These tests mock globalThis.fetch as two hosts: SHARED

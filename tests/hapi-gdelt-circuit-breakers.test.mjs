@@ -14,7 +14,7 @@
  * removed 2026-08-31: redundant with the RSS-backed Intel Feed panel, GDELT's
  * DOC API blocked/rate-limited across sessions 35-37 and again that session, and
  * the positive-topic path had never actually worked (queried unseeded topics).
- * No GDELT breaker remains to isolate against — see TASKS.md's FORTIETH-session
+ * No GDELT breaker remains to isolate against — see backlog doc-6 (was TASKS.md)'s FORTIETH-session
  * HANDOFF for the removal record.
  */
 

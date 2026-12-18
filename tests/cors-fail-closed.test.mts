@@ -126,7 +126,7 @@ describe('CORS twin parity — eliewm preview pattern stays tight in both twins'
   // (1) the eliewm-scoped preview pattern is present, and
   // (2) no bare *.vercel.app wildcard sneaks in as a "fix".
   // The Cloudflare CORS Worker used to be the third (load-bearing) twin here —
-  // retired along with workers/api-cors-preflight/, see TASKS.md.
+  // retired along with workers/api-cors-preflight/, see backlog doc-6 (was TASKS.md).
   const TWINS = [
     '../server/cors.ts',
     '../api/_cors.js',
@@ -150,7 +150,7 @@ describe('CORS twin parity — eliewm preview pattern stays tight in both twins'
 // The old "CORS Worker superset invariant — edge allowlist ⊇ function
 // allowlist" describe block lived here — workers/api-cors-preflight/ was
 // retired along with the Cloudflare CORS Worker deployment it backed (see
-// TASKS.md). Nothing left to guard.
+// backlog doc-6 (was TASKS.md)). Nothing left to guard.
 
 describe('gateway CORS error path (issue #3705)', () => {
   it('does not contain a wildcard ACAO fallback in source (comments stripped)', async () => {

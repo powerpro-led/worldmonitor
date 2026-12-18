@@ -24,7 +24,7 @@ describe('UCDP retained window is intentionally smaller than CII classification 
     // scripts/seed-ucdp-events.mjs is now the sole UCDP Redis writer —
     // ais-relay.cjs's writer-side UCDP_MAX_PAGES/UCDP_MAX_EVENTS (and the
     // seedUcdpEvents loop they bounded) moved out in P14 Phase 2 (session
-    // 62 — see PLATFORM_ARCHITECTURE.md). UCDP_TRAILING_WINDOW_MS stayed
+    // 62 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). UCDP_TRAILING_WINDOW_MS stayed
     // behind in ais-relay.cjs (still checked below) because the separate
     // on-demand relay-reader shares it independently of the writer move.
     const standaloneSeed = readRepoFile('scripts/seed-ucdp-events.mjs');

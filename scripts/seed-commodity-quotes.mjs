@@ -6,7 +6,7 @@
  *   payload.title from structured quote fields (name/symbol + rounded % move).
  *   NOT RSS-origin; MUST NOT set payload.description. Enforced by
  *   tests/notification-relay-payload-audit.test.mjs. Ported from ais-relay.cjs's
- *   seedCommodityQuotes (P14 Phase 2, session 63 — see PLATFORM_ARCHITECTURE.md).
+ *   seedCommodityQuotes (P14 Phase 2, session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)).
  */
 
 import { loadEnvFile, loadSharedConfig, sleep, runSeed, parseYahooChart, writeExtraKey, writeExtraKeyWithMeta } from './_seed-utils.mjs';

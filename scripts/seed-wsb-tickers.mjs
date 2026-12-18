@@ -8,7 +8,7 @@
  *
  * Ported from the startWsbTickersSeedLoop() that used to live inside
  * scripts/ais-relay.cjs (P14 Phase 2 loop-extraction pass — see
- * PLATFORM_ARCHITECTURE.md). Reddit fetching (ScrapeCreators → OAuth → public
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). Reddit fetching (ScrapeCreators → OAuth → public
  * precedence, token cache, vendor-post normalization) moved verbatim to the
  * shared scripts/_reddit-hot.cjs. The 500 ms inter-subreddit spacing is kept.
  * No @notification-source tag — this loop never called publishNotificationEvent.

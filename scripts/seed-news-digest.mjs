@@ -11,7 +11,7 @@
 // eats the crawl latency and every regional-news panel renders "unavailable"
 // until a background rebuild lands — data only shows on a second open.
 //
-// Under the platform pivot (PLATFORM_ARCHITECTURE.md P2) the operator local
+// Under the platform pivot (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P2) the operator local
 // backend does ZERO fetching — it is a read-only Upstash mirror. So this key
 // family has to be produced server-side, on a schedule, and mirrored to
 // operators like every other seeded domain. `classifyKey('news:digest:v1:*')`

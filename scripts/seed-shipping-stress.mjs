@@ -15,7 +15,7 @@
  * Ported verbatim (carrier basket, score formula, level thresholds, and the
  * >=75 notification threshold) from the startShippingStressSeedLoop() that
  * used to live inside scripts/ais-relay.cjs — P14 Phase 2 loop-extraction pass
- * (see PLATFORM_ARCHITECTURE.md session 63). Deviations from the relay loop:
+ * (see backlog doc-4 (was PLATFORM_ARCHITECTURE.md) session 63). Deviations from the relay loop:
  *   1. Yahoo fetching goes through the shared scripts/_yahoo-fetch.mjs
  *      (direct → curl-proxy fallback + retry/backoff), not the relay's
  *      ais-relay-local fetchYahooChartDirect. Same endpoint

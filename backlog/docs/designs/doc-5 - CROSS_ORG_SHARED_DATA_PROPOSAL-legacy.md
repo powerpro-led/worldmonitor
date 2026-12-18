@@ -1,3 +1,16 @@
+---
+id: doc-5
+title: CROSS_ORG_SHARED_DATA_PROPOSAL (legacy)
+type: specification
+created_date: '2026-12-18T12:35:00Z'
+updated_date: '2026-12-18T12:39:00Z'
+---
+> **Legacy document, moved here from `CROSS_ORG_SHARED_DATA_PROPOSAL.md` on 2026-12-18** when Backlog.md was set up.
+> The content is unchanged except that references to other moved docs now name their backlog doc ids.
+> It has not been re-checked against the current code. Much of it describes the multi-tenant org
+> platform that decision-1 retires. Its open items have not yet been extracted into tasks; that is
+> tracked by the legacy-doc triage task (`backlog search "legacy process docs"`).
+
 # Cross-org shared data layer — PILOT REHEARSED LOCALLY, NOT DEPLOYED TO REAL CLOUD
 
 **2026-09-15 (session 5, chat + read-only code audit, no repo behavior
@@ -25,12 +38,13 @@ flag, and the cutover strategy are all decided (operator sign-off given in
 conversation); complication #4 (local broker credentials) turned out to be a
 wrong assumption and is fully resolved, not just designed; complication #5
 got a spot-check and a picked, operator-confirmed pilot (`comtrade-bilateral-
-hs4`). 2026-09-15 (session 4 / PLATFORM_ARCHITECTURE.md Session 72 — real
+hs4`). 2026-09-15 (session 4 / backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Session 72 — real
 code, not chat): the picked pilot got BUILT — `scripts/sync-shared-results.mjs`
+
 + the `data-shared` Nitric/GH Actions triad + the `centralized` flag
 mechanism, unit tested and type-checked, but never run against real GCP/
 Upstash/Comtrade — same scaffold status `ais-shared` has always carried. See
-PLATFORM_ARCHITECTURE.md's Session 72 log for full build detail. **2026-09-15
+backlog doc-4 (was PLATFORM_ARCHITECTURE.md)'s Session 72 log for full build detail. **2026-09-15
 (Session 73): rehearsed end-to-end against REAL local infrastructure — a
 second local Redis pair standing in for `data-shared`, a real Comtrade
 public-preview fetch (96/197 countries, no paid quota touched), a real
@@ -40,19 +54,19 @@ design property: a `SHARED_DATA_KEY_PREFIXES` entry that also matches a
 `classifyKey()` deny rule (comtrade's own `seed-meta:*` key) can never reach
 the bridge's fast path, only its 6h backstop — documented at that constant's
 own definition, not a bug to fix. The pilot's actual display data is
-unaffected and confirmed working. See PLATFORM_ARCHITECTURE.md's Session 73
+unaffected and confirmed working. See backlog doc-4 (was PLATFORM_ARCHITECTURE.md)'s Session 73
 log for full detail, including an unrelated safety fix found along the way
 (local Supabase CLI was linked to the real `mosiq` project — `unlink`ed).**
 Only complication #1 (the full per-seeder audit) remained genuinely undone
 from the proposal's original five at the time this paragraph was written —
 **now CLOSED, see this doc's very top and the "Full per-seeder
 classification" section below.** A real cloud deploy rehearsal (not just local infrastructure)
-and PLATFORM_ARCHITECTURE.md's actual release-readiness gap (a real
+and backlog doc-4 (was PLATFORM_ARCHITECTURE.md)'s actual release-readiness gap (a real
 `provision-org.yml` run against a real org, unrelated to this proposal) are
 both still open but were NOT what got handed off — don't start those
 unprompted.**
 Not authorized to build yet — this is a plan for a future session to pick up,
-not a mandate. Read `PLATFORM_ARCHITECTURE.md`'s Status section first for the
+not a mandate. Read `backlog doc-4 (was PLATFORM_ARCHITECTURE.md)`'s Status section first for the
 platform's current state (per-org GitHub Environments, per-org Upstash, the
 `deploy-org.reusable.yml` secret set) — this proposal builds directly on top
 of that, doesn't replace it.
@@ -64,6 +78,7 @@ from session 2's flagged risk ("the existing bridge's poll-and-copy mechanism
 likely needs to become push+changelog+backstop... before it generalizes past
 AIS"). Read the actual code this time before proposing anything — `scripts/
 sync-ais-results.mjs`, `nitric.ais-shared.yaml` + `deploy/shared/ais-ingest.yml`
+
 + `.github/workflows/deploy-ais-shared.yml` (the existing AIS-shared deploy),
 `server/_shared/sync-notify.ts` + `vscode-extension/sidecar/sync-listener.mjs`
 (the push+changelog mechanism already proven one hop downstream), and `gcp/
@@ -221,12 +236,12 @@ split end to end, with explicit live/proposed labels per node —
 ## Origin
 
 Surfaced while filling `mosiq`'s GitHub Environment secrets (same session —
-see `PLATFORM_ARCHITECTURE.md`'s 2026-09-14 entries). Explaining why there
+see `backlog doc-4 (was PLATFORM_ARCHITECTURE.md)`'s 2026-09-14 entries). Explaining why there
 are 3 different `*UPSTASH*` secret names (`UPSTASH_REDIS_REST_URL`,
 `WM_UPSTASH_REST_URL`, `AIS_RESULTS_UPSTASH_REST_URL`) led to describing the
 existing AIS precedent: AIS ingest used to run once per org, now runs as
 **one shared deploy** that every org's `sync-ais-results.mjs` cron mirrors
-from (S67, `PLATFORM_ARCHITECTURE.md`). The operator's question: why stop at
+from (S67, `backlog doc-4 (was PLATFORM_ARCHITECTURE.md)`). The operator's question: why stop at
 AIS? Most of worldmonitor's data is equally public and identical across
 tenants — generalize the pattern, and reserve per-org Upstash instances for
 data that's *genuinely* org-specific (their two named future examples:
@@ -389,7 +404,7 @@ in mind as the pattern to recognize, not a coincidence.)
    other 14 "choice-shaped" hits were confirmed global flags/knobs, not
    content selection.
 2. **Per-org Upstash isolation is a security boundary today, not just a
-   freshness boundary** — see `PLATFORM_ARCHITECTURE.md`'s repeated
+   freshness boundary** — see `backlog doc-4 (was PLATFORM_ARCHITECTURE.md)`'s repeated
    emphasis on per-org secrets, no shared write credentials to operators,
    RLS-scoped tables. Introducing a cross-org shared Redis means being
    certain nothing org-specific (PII, user prefs, anything not genuinely
@@ -466,7 +481,7 @@ in mind as the pattern to recognize, not a coincidence.)
    `centralized` flag mechanism), the pilot pick (`comtrade-bilateral-hs4`),
    and the pilot's real-infrastructure rehearsal (session 73: `scripts/
    sync-shared-results.mjs` + the `data-shared` deploy triad all verified
-   against real local Redis, see `PLATFORM_ARCHITECTURE.md`'s Session 72/73
+   against real local Redis, see `backlog doc-4 (was PLATFORM_ARCHITECTURE.md)`'s Session 72/73
    logs). The audit's job is picking the NEXT seeders to migrate with the
    same discipline the pilot used, not redesigning the mechanism.
 
@@ -475,7 +490,7 @@ in mind as the pattern to recognize, not a coincidence.)
    pass, same as session 1's original inventory, just exhaustive instead of
    sampled. The real-cloud-deploy rehearsal and the separate, higher-priority
    `provision-org.yml`-against-a-real-org gap (release readiness,
-   `PLATFORM_ARCHITECTURE.md`'s own top Status entry) are both still open
+   `backlog doc-4 (was PLATFORM_ARCHITECTURE.md)`'s own top Status entry) are both still open
    but are NOT what the operator asked to hand off here — don't start those
    unprompted.
 2. ~~**Rank the shareable list by rate-limit/cost pain**~~ — **spot-checked,
@@ -492,13 +507,13 @@ in mind as the pattern to recognize, not a coincidence.)
    the bridge script is enough. `local-config`/`local-config-broker.mjs`
    need no changes.
 5. ~~**Pick ONE pilot source, ship it end-to-end**~~ — **BUILT, not deployed
-   (session 4 / PLATFORM_ARCHITECTURE.md Session 72): `comtrade-bilateral-
+   (session 4 / backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Session 72): `comtrade-bilateral-
    hs4`.** `scripts/sync-shared-results.mjs` + the `data-shared` Nitric/GH
    Actions triad + the `centralized` flag mechanism are real code, unit
    tested, type-checked — but never run against real GCP/Upstash/Comtrade,
    same scaffold status `ais-shared` has always carried. A real deploy
    rehearsal is the next gate before generalizing past this one source — see
-   PLATFORM_ARCHITECTURE.md's Session 72 log for the full build detail
+   backlog doc-4 (was PLATFORM_ARCHITECTURE.md)'s Session 72 log for the full build detail
    including one real bug (non-string type flattening) caught and fixed
    mid-build. Same incremental discipline the AIS migration itself used
    (S61–S67, extracted 26 loops one at a time, not in one shot) — don't

@@ -30,7 +30,7 @@ const deadlineFromLock = (lockMs) => lockMs + FETCH_PHASE_MARGIN_MS;
 describe('seed fetch-phase deadline & TTL invariants (issue #4864)', () => {
   // gdelt-intel's own invariant test removed 2026-08-31 along with
   // scripts/seed-gdelt-intel.mjs itself (GdeltIntelPanel/"实时情报" removal —
-  // see TASKS.md's FORTIETH-session HANDOFF).
+  // see backlog doc-6 (was TASKS.md)'s FORTIETH-session HANDOFF).
 
   it('grocery-basket: lock/deadline covers its ~600s degraded serial runtime (24 serial countries)', () => {
     const src = read('seed-grocery-basket.mjs');

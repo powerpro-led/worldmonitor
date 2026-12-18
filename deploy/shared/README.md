@@ -13,7 +13,7 @@ There are two:
 Both follow the same shape: hold only their own credentials, write into a
 shared read-only Upstash, and each org's own deploy bridges that output in
 via a `--once` cron. `data-shared` is the generalization of the AIS pattern
-(CROSS_ORG_SHARED_DATA_PROPOSAL.md session 3) — read the AIS section first,
+(backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md) session 3) — read the AIS section first,
 it's the precedent the newer one is modeled on.
 
 ## AIS ingest — why it's shared, not per-org (P14 / P16 / P17)
@@ -165,7 +165,7 @@ curl -s -H "Authorization: token $PULUMI_ACCESS_TOKEN" \
 
 ---
 
-## The `data-shared` deploy (CROSS_ORG_SHARED_DATA_PROPOSAL.md session 3)
+## The `data-shared` deploy (backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md) session 3)
 
 Generalizes the AIS pattern above from "one persistent-connection source" to
 "any ordinary polling/batch cron worth running once instead of once per org."

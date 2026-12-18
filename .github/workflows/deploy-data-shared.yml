@@ -1,6 +1,6 @@
 name: Deploy Shared Centralized Seeders (CROSS_ORG_SHARED_DATA_PROPOSAL.md)
 
-# The ONE shared centralized-seeder deploy — CROSS_ORG_SHARED_DATA_PROPOSAL.md
+# The ONE shared centralized-seeder deploy — backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md)
 # session 3 design + pilot. Generalizes the deploy-ais-shared.yml pattern
 # (one shared deploy, one shared Upstash, each org bridges in) from AIS's one
 # persistent-connection source to scripts/railway-services.json entries

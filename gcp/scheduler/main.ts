@@ -57,7 +57,7 @@
  *   schedule.
  *
  * ─────────────────────────────────────────────────────────────────────────
- * `centralized` entries (2026-09-15, CROSS_ORG_SHARED_DATA_PROPOSAL.md
+ * `centralized` entries (2026-09-15, backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md)
  * session 3): this same file also serves as the `data-shared` deploy's own
  * scheduler (nitric.data-shared.yaml + deploy/shared/data-shared.yml +
  * .github/workflows/deploy-data-shared.yml), not a separate implementation.
@@ -110,7 +110,7 @@ import { startPipelineConfigHydration } from '../../server/_shared/pipeline-conf
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
-// OQ-P7 (PLATFORM_ARCHITECTURE.md Workstream 5): every spawned seed script
+// OQ-P7 (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 5): every spawned seed script
 // below reads its data-source keys via plain `process.env.<KEY>`. Awaited
 // before any schedule is registered so the very first scheduled tick already
 // sees a hydrated env; spawn()'d children inherit this process's env by
@@ -122,7 +122,7 @@ interface RailwayServiceEntry {
   entry: string;
   deployMode: string;
   service: string;
-  // CROSS_ORG_SHARED_DATA_PROPOSAL.md session 3 — see this file's header
+  // backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md) session 3 — see this file's header
   // comment. Absent/false on every entry except the pilot.
   centralized?: boolean;
 }
@@ -205,7 +205,7 @@ const CADENCES: Record<string, Cadence> = {
   'seed-forecasts': { kind: 'every', rate: '1 hours' },
   // Both of these were ORPHANED until 2026-08-20 (session 31): present in scripts/ but
   // absent from railway-services.json, so nothing ever ran them. Their Redis keys expired
-  // and two dashboard panels rendered as broken. See TASKS.md item C.
+  // and two dashboard panels rendered as broken. See backlog doc-6 (was TASKS.md) item C.
   'seed-economy': { kind: 'every', rate: '1 hours' }, // STRESS_INDEX_TTL=21600 "6h — 6x the 1h cron interval"
   'seed-prediction-markets': { kind: 'every', rate: '30 minutes' }, // CACHE_TTL=10800 "3h — 6x the 30 min cron interval"
   // Same story, found 2026-08-21 while chasing the Trade Policy panel: both were
@@ -261,7 +261,7 @@ const CADENCES: Record<string, Cadence> = {
   // cyberThreats ↔ seed-cyber-threats, and so on). This is the same failure
   // class as session 31's four orphans, found by widening the search from
   // "scripts carrying a `Service name:` header" to ALL scripts/seed-*.mjs —
-  // the follow-up TASKS.md had already flagged as highest-value.
+  // the follow-up backlog doc-6 (was TASKS.md) had already flagged as highest-value.
   //
   // Cadence sources, in the priority order this file's header mandates:
   //   1. the script's own "Nx the cron interval" TTL comment (most entries)
@@ -325,7 +325,7 @@ const CADENCES: Record<string, Cadence> = {
   // so any Redis reset wiped `intelligence:gpsjam:v2` and nothing
   // repopulated it until someone ran the script by hand — /api/gpsjam
   // 503'd in the meantime. Diagnosed originally at the twenty-ninth-session
-  // TASKS.md entry, re-hit session 40. Cadence source: the script's own
+  // backlog doc-6 (was TASKS.md) entry, re-hit session 40. Cadence source: the script's own
   // header ("Cadence: daily") backed by REDIS_TTL=172800 ("48h" = 2× a
   // daily run) — same TTL/reasoning as seed-hs2-chokepoint-exposure above.
   // Registered by service name `fetch-gpsjam` (the script is fetch-*, not
@@ -334,7 +334,7 @@ const CADENCES: Record<string, Cadence> = {
   // ──────────────────────────────────────────────────────────────────────
   'fetch-gpsjam': { kind: 'every', rate: '1 days' },
   // ──────────────────────────────────────────────────────────────────────
-  // 2026-09-04 (session 57) — PLATFORM_ARCHITECTURE.md Workstream 7.
+  // 2026-09-04 (session 57) — backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 7.
   // server/worldmonitor/news/v1/list-feed-digest.ts had NO seeder: it lazily
   // read-through-caches a ~190-feed RSS crawl under `news:digest:v1:<variant>:
   // <lang>` (TTL 900s), so a cold/expired key means the first dashboard
@@ -349,7 +349,7 @@ const CADENCES: Record<string, Cadence> = {
   // ──────────────────────────────────────────────────────────────────────
   'seed-news-digest': { kind: 'cron', expr: '*/10 * * * *' },
   // ──────────────────────────────────────────────────────────────────────
-  // 2026-09-05 (session 61) — PLATFORM_ARCHITECTURE.md P14 Phase 2.
+  // 2026-09-05 (session 61) — backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P14 Phase 2.
   // Previously invoked only via scripts/ais-relay.cjs's own execFile
   // wrapper — see the (now-removed) ORPHANS_NOT_SCHEDULED entry below this
   // map, which documented the exact gap this closes. Cadence matches the
@@ -358,7 +358,7 @@ const CADENCES: Record<string, Cadence> = {
   // ──────────────────────────────────────────────────────────────────────
   'seed-chokepoint-flows': { kind: 'cron', expr: '0 */6 * * *' },
   // ──────────────────────────────────────────────────────────────────────
-  // 2026-09-05 (session 62) — PLATFORM_ARCHITECTURE.md P14 Phase 2, loop
+  // 2026-09-05 (session 62) — backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P14 Phase 2, loop
   // extraction. First of 17 startBootSeedLoop loops confirmed to have NO
   // existing standalone sibling anywhere (checked against this file too —
   // "GSCPI" appeared nowhere in CADENCES before this entry). Cadence
@@ -465,7 +465,7 @@ const CADENCES: Record<string, Cadence> = {
   // ~2min — within the ~30-60s streaming staleness P8 already accepts. Copies
   // bytes, computes nothing; not a seeder.
   'sync-ais-results': { kind: 'every', rate: '2 minutes' },
-  // 2026-09-15 (session 3, CROSS_ORG_SHARED_DATA_PROPOSAL.md) — the
+  // 2026-09-15 (session 3, backlog doc-5 (was CROSS_ORG_SHARED_DATA_PROPOSAL.md)) — the
   // generalized changelog+cursor bridge (see this file's header comment and
   // scripts/sync-shared-results.mjs's own header). Unlike sync-ais-results'
   // blind 2-key poll, cost here scales with what changed, not with source
@@ -491,7 +491,7 @@ const CADENCES: Record<string, Cadence> = {
  *
  *   seed-chokepoint-flows used to be listed here too (ais-relay.cjs spawned
  *   it via execFile, never independently scheduled) — resolved session 61,
- *   see its own CADENCES entry above and PLATFORM_ARCHITECTURE.md P14 Phase 2.
+ *   see its own CADENCES entry above and backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P14 Phase 2.
  */
 const ORPHANS_NOT_SCHEDULED = ['seed-recall-benchmark', 'seed-consumer-prices', 'seed-iran-events'] as const;
 void ORPHANS_NOT_SCHEDULED;
@@ -547,7 +547,7 @@ for (const svc of nixpacksEntries) {
 }
 
 // ──────────────────────────────────────────────────────────────────────────
-// 2026-09-05 — P14 Phase 1 (PLATFORM_ARCHITECTURE.md Workstream 5): "no
+// 2026-09-05 — P14 Phase 1 (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 5): "no
 // pinned instances per org." These four registrations are hand-written, NOT
 // driven by scripts/railway-services.json like the loop above — deliberately.
 // Railway is still the live production deploy for the pre-pivot

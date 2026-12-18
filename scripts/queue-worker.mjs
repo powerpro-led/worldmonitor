@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 //
 // queue-worker.mjs — one scheduled `--once` tick of all three forecast/
-// scenario queue consumers (P14 Phase 1, PLATFORM_ARCHITECTURE.md
+// scenario queue consumers (P14 Phase 1, backlog doc-4 (was PLATFORM_ARCHITECTURE.md)
 // Workstream 5).
 //
 // WHY THIS EXISTS

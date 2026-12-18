@@ -9,7 +9,7 @@
  *
  * Notification-publishing ported from the startUcdpSeedLoop() that used to
  * live inside scripts/ais-relay.cjs (stripped as part of the P14 loop-deletion
- * pass — see PLATFORM_ARCHITECTURE.md session 61/62). ais-relay's loop ran in
+ * pass — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md) session 61/62). ais-relay's loop ran in
  * a long-lived process and kept an in-memory `ucdpPrevAlertedIds` Set (capped
  * at 500, cleared on overflow) so the same conflict-escalation event wasn't
  * re-notified every 6h tick for as long as it stayed inside the newest-pages

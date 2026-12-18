@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 // seedSectorSummary + its valuation helpers were extracted from
 // ais-relay.cjs's seedAllMarketData bundle to this standalone cron in P14
-// Phase 2 (session 63 — see PLATFORM_ARCHITECTURE.md). fetchYahooQuoteSummary
+// Phase 2 (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). fetchYahooQuoteSummary
 // → fetchQuoteSummary, seedSectorSummary → fetchSectorSummary (the runSeed
 // fetchFn); parseSectorValuation is byte-for-byte the same.
 const src = readFileSync('scripts/seed-sector-summary.mjs', 'utf8');

@@ -1305,7 +1305,7 @@ describe('PRO widget — store and sanitizer', () => {
     // Literal 'worldmonitor.app' deliberately not migrated to TEST_APP_DOMAIN
     // here — this asserts on public/wm-widget-sandbox.html's REAL committed
     // source, which is itself still a hardcoded-literal file (parked, real-
-    // infra-provisioning scope — see TASKS.md). Migrate this assertion only
+    // infra-provisioning scope — see backlog doc-6 (was TASKS.md)). Migrate this assertion only
     // alongside that file, not before.
     assert.ok(
       sandbox.includes("url.hostname === 'worldmonitor.app'")

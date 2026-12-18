@@ -4,7 +4,7 @@
  * (window.__wmVsCodeApi) — a plain browser tab pointed at the local backend
  * (e.g. the bookmarked http://127.0.0.1:46123/ every operator is told to use
  * per INSTALL.md, and the documented primary way to use this product per
- * PLATFORM_ARCHITECTURE.md's "no Desktop launcher" decision) had neither
+ * backlog doc-4 (was PLATFORM_ARCHITECTURE.md)'s "no Desktop launcher" decision) had neither
  * global set, so every caller of this function silently treated that
  * operator's session as a plain cloud web app instead — traced to a real
  * Windows field report where /api/wm-session kept 503ing in local mode

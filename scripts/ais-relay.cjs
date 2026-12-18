@@ -43,7 +43,7 @@ const {
   recordDedupOutcome,
 } = require('./shared/notification-dedup.cjs');
 // The Market seed loop (seedAllMarketData + its 9 sub-seeds) was extracted from
-// this file in P14 Phase 2 (session 63 — see PLATFORM_ARCHITECTURE.md). The
+// this file in P14 Phase 2 (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). The
 // shared modules it pulled in — closed-market-equity-maintenance.cjs,
 // market-hours.cjs, market-quote-refresh.cjs, _country-stock-index.mjs — are
 // now imported only by the standalone scripts/seed-market-quotes.mjs /
@@ -360,7 +360,7 @@ function upstashExpire(key, ttlSeconds) {
 
 // upstashMGet (pipelined GET) lived here until its only caller — the Classify
 // seed loop — moved to scripts/seed-classify.mjs (P14 Phase 2, session 64 —
-// see PLATFORM_ARCHITECTURE.md). That file carries its own inline copy.
+// see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). That file carries its own inline copy.
 
 function upstashLpush(key, value) {
   return new Promise((resolve) => {
@@ -584,13 +584,13 @@ function normalizeNotificationCountryCode(raw) {
 // marketAlertCoalesceKey (market_alert asset-family coalesce key) lived here
 // until its only callers — seedMarketQuotes / seedCommodityQuotes /
 // seedCryptoQuotes — moved out with the whole Market seed loop (P14 Phase 2,
-// session 63 — see PLATFORM_ARCHITECTURE.md). Now shared at
+// session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). Now shared at
 // scripts/shared/market-alert-coalesce-key.cjs, used by the standalone crons.
 
 // deriveWeatherCoalesceKey (Slot B NWS VTEC coalesce-key helper) lived here
 // until the weather seed loop that was its only caller moved to
 // scripts/seed-weather-alerts.mjs (P14 Phase 2, session 62 — see
-// PLATFORM_ARCHITECTURE.md). See that file for the current implementation.
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). See that file for the current implementation.
 
 async function publishNotificationEvent({ eventType, payload, severity, variant, dedupTtl = 1800 }) {
   try {
@@ -1240,13 +1240,13 @@ async function startOrefPollLoop() {
 
 // Satellite TLE seed — standalone Railway cron (gcp/scheduler/main.ts, every
 // 2h) — scripts/seed-satellites.mjs. Extracted in P14 Phase 2 (session 63 —
-// see PLATFORM_ARCHITECTURE.md); a straight port with no standalone sibling
+// see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); a straight port with no standalone sibling
 // before extraction. No notifications to migrate — this loop never called
 // publishNotificationEvent.
 
 // ─────────────────────────────────────────────────────────────
 // Market Data Seed — decomposed into standalone Railway crons (P14 Phase 2,
-// session 63 — see PLATFORM_ARCHITECTURE.md). seedAllMarketData was a 9-way
+// session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). seedAllMarketData was a 9-way
 // bundle; every sub-seed now has an independent cron:
 //   seedMarketQuotes (+ China country-stock index + the closed-market equity
 //     gate) → scripts/seed-market-quotes.mjs
@@ -1276,18 +1276,18 @@ const AVIATIONSTACK_API_KEY = process.env.AVIATIONSTACK_API || '';
 // their dedup state to Redis (notifications:dedup:aviation:prev-alerted:v1 /
 // notam:prev-closed-state:v1); UCDP's equivalent (ucdpPrevAlertedIds) moved
 // to Redis too when its seed loop moved to scripts/seed-ucdp-events.mjs
-// (P14 Phase 2, session 62 — see PLATFORM_ARCHITECTURE.md).
+// (P14 Phase 2, session 62 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)).
 const cyberPrevAlertedIds = new Set();
 
 // Positive Events seed — standalone Railway cron (gcp/scheduler/main.ts, every
 // 15min) — scripts/seed-positive-events.mjs. Extracted in P14 Phase 2 (session
-// 63 — see PLATFORM_ARCHITECTURE.md). The GDELT per-query 5.5s spacing moved to
+// 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). The GDELT per-query 5.5s spacing moved to
 // _gdelt-fetch.mjs's shared cross-process rate gate. No notifications to
 // migrate — this loop never called publishNotificationEvent.
 
 // AI Classification seed — standalone Railway cron (gcp/scheduler/main.ts,
 // every 15min) — scripts/seed-classify.mjs. Extracted in P14 Phase 2 (session
-// 64 — see PLATFORM_ARCHITECTURE.md); a notification migration. Moved with it:
+// 64 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); a notification migration. Moved with it:
 // the rss_alert publisher, the whole relay* importance-score block
 // (relayComputeImportanceScore + RELAY_SOURCE_TIERS + the diplomacy/flashpoint
 // keyword tables), the THREAT_COUNTRY_* attribution tables + matchCountryNamesInText,
@@ -1303,20 +1303,20 @@ const cyberPrevAlertedIds = new Set();
 // The portwatch + corridor-risk canonical keys are no longer read here: the
 // TransitSummary merge that consumed them moved to the per-org
 // scripts/seed-transit-summaries.mjs (P14 Phase 2 tail — see
-// PLATFORM_ARCHITECTURE.md; supersedes P16 for the summary half). This shared
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md); supersedes P16 for the summary half). This shared
 // service still publishes only the pure-AIS chokepoint-transits key via
 // seedChokepointTransits below.
 
 // USNI Fleet Tracker seed — standalone Railway cron (gcp/scheduler/main.ts,
 // every 6h) — scripts/seed-usni-fleet.mjs. Extracted in P14 Phase 2 (session
-// 63 — see PLATFORM_ARCHITECTURE.md); a straight port with no standalone
+// 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); a straight port with no standalone
 // sibling before extraction. HTML parsing still lives in
 // scripts/lib/usni-fleet-parser.cjs (unchanged). No notifications to migrate —
 // this loop never called publishNotificationEvent.
 
 // Shipping Stress Index seed — standalone Railway cron (gcp/scheduler/main.ts,
 // every 15min) — scripts/seed-shipping-stress.mjs. Extracted in P14 Phase 2
-// (session 63 — see PLATFORM_ARCHITECTURE.md); a notification migration (the
+// (session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); a notification migration (the
 // >=75-score shipping_stress publisher moved with it, full UCDP/Weather
 // treatment). No standalone sibling existed before extraction. Yahoo fetching
 // there goes through the shared scripts/_yahoo-fetch.mjs (the relay's own
@@ -1326,7 +1326,7 @@ const cyberPrevAlertedIds = new Set();
 
 // Reddit "hot" listing fetch (ScrapeCreators → OAuth → public) — moved to the
 // shared scripts/_reddit-hot.cjs when both consumer loops were extracted to
-// standalone crons (P14 Phase 2, session 63 — see PLATFORM_ARCHITECTURE.md).
+// standalone crons (P14 Phase 2, session 63 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)).
 // SocialVelocity seed  — standalone Railway cron (gcp/scheduler/main.ts, every
 //   3h) — scripts/seed-social-velocity.mjs (hand-rolled; keeps the bespoke
 //   status:'ok'/'error' seed-meta that api/health.js reads).
@@ -1336,7 +1336,7 @@ const cyberPrevAlertedIds = new Set();
 
 // PizzINT seed — standalone Railway cron (gcp/scheduler/main.ts, every 10min)
 // — scripts/seed-pizzint.mjs. Extracted in P14 Phase 2 (session 63 — see
-// PLATFORM_ARCHITECTURE.md); a straight port with no standalone sibling
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); a straight port with no standalone sibling
 // before extraction. No notifications to migrate — this loop never called
 // publishNotificationEvent.
 
@@ -2353,7 +2353,7 @@ setInterval(() => {
 
 // ─────────────────────────────────────────────────────────────
 // seedChokepointTransits — the ONLY startBootSeedLoop still relay-local
-// (P14 Phase 2; PLATFORM_ARCHITECTURE.md P16, amended P14 Phase 2 tail).
+// (P14 Phase 2; backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P16, amended P14 Phase 2 tail).
 //
 // It reads `chokepointCrossings` (declared ~line 2017), a Map filled ONLY by
 // the live AIS message handler as vessels cross chokepoint geofences on the
@@ -6088,13 +6088,13 @@ server.listen(PORT, () => {
   // UCDP seed — standalone Railway cron (scripts/seed-bundle-relay-backup.mjs,
   // 6h cadence) — scripts/seed-ucdp-events.mjs. Also publishes
   // conflict_escalation notifications (P14 Phase 2, session 62 — see
-  // PLATFORM_ARCHITECTURE.md); moved out of ais-relay.cjs.
+  // backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); moved out of ais-relay.cjs.
   // Weather alerts seed — standalone Railway cron — scripts/seed-weather-alerts.mjs
   // Also publishes weather_alert notifications (same P14 Phase 2 pass).
   // GSCPI seed — standalone Railway cron (gcp/scheduler/main.ts, daily) —
   // scripts/seed-gscpi.mjs. First of the "genuinely unique, no sibling
   // existed" loops to be extracted (P14 Phase 2, session 62 — see
-  // PLATFORM_ARCHITECTURE.md); no notifications to migrate, this loop never
+  // backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); no notifications to migrate, this loop never
   // called publishNotificationEvent.
   // CII / Chokepoint / CableHealth / TemporalAnomalies RPC warm-pings —
   // consolidated into one standalone cron, scripts/seed-rpc-warmpings.mjs
@@ -6116,7 +6116,7 @@ server.listen(PORT, () => {
   // scripts/seed-wsb-tickers.mjs. Same pass; Reddit fetch in _reddit-hot.cjs.
   // Classify seed — standalone Railway cron (gcp/scheduler/main.ts, every
   // 15min) — scripts/seed-classify.mjs. Extracted in P14 Phase 2 (session 64
-  // — see PLATFORM_ARCHITECTURE.md); a notification migration — the rss_alert
+  // — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); a notification migration — the rss_alert
   // publisher, the relay* importance-score machinery, the threat-country
   // attribution tables, and the CLASSIFY_LLM_PROVIDERS fallback chain all
   // moved with it. `news:threat:summary:v1` is still the canonical output;

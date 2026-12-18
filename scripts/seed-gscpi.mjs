@@ -9,7 +9,7 @@
  *
  * Ported from the startGscpiSeedLoop() that used to live inside
  * scripts/ais-relay.cjs (extracted as part of the P14 Phase 2 loop-extraction
- * pass — see PLATFORM_ARCHITECTURE.md). No @notification-source tag needed:
+ * pass — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). No @notification-source tag needed:
  * that loop never called publishNotificationEvent.
  */
 

@@ -1839,7 +1839,7 @@ function getOauthTunnelOrigin() {
 // app — the ONLY thing that previously distinguished sidecar-backed clients
 // was the Tauri desktop globals or the VS Code embed's __wmVsCodeApi shim,
 // neither of which a bare bookmarked tab has, even though it's the
-// documented primary way to use this product (PLATFORM_ARCHITECTURE.md:
+// documented primary way to use this product (backlog doc-4 (was PLATFORM_ARCHITECTURE.md):
 // no Desktop launcher, "CLI + browser bookmark" covers the same ground).
 // Every isSidecarBackedRuntime() caller (wm-session's anonymous cookie mint,
 // cached-risk-scores/cached-theater-posture's persistence skip, Panel's
@@ -2387,7 +2387,7 @@ async function dispatch(requestUrl, req, routes, context) {
     }
   }
 
-  // Per-operator LLM credentials (PLATFORM_ARCHITECTURE.md Workstream 3 / OQ-P4).
+  // Per-operator LLM credentials (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 3 / OQ-P4).
   // The ONE key set an operator supplies locally — everything else data-source
   // is org-admin-tier and lives in the org's cloud. Unlike /api/local-env-update
   // (process.env only, lost on restart), this PERSISTS to config.db via
@@ -2923,7 +2923,7 @@ export async function createLocalApiServer(options = {}) {
       })();
 
       // (The regional-news digest is no longer warm-pinged here. Under the
-      // platform pivot — PLATFORM_ARCHITECTURE.md P2 / Workstream 7 — the
+      // platform pivot — backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P2 / Workstream 7 — the
       // operator backend does no fetching: `news:digest:v1:<variant>:<lang>`
       // is produced by scripts/seed-news-digest.mjs in the org's cloud deploy
       // and arrives over the mirror like any other seeded key, so the sidecar

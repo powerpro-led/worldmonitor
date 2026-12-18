@@ -11,7 +11,7 @@ process.env.UPSTASH_REDIS_REST_TOKEN = 'fake-token';
 
 const { run } = await import('../scripts/queue-worker.mjs');
 
-// P14 Phase 1 (PLATFORM_ARCHITECTURE.md Workstream 5): queue-worker.mjs
+// P14 Phase 1 (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 5): queue-worker.mjs
 // merges 3 independent queue consumers into one scheduled `--once` tick.
 // One consumer throwing must not prevent the other two from running, and the
 // exit code (what gcp/scheduler/main.ts's spawn() sees) must only go

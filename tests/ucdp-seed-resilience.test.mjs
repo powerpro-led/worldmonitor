@@ -6,7 +6,7 @@ import { discoverVersion as discoverStandaloneUcdpVersion } from '../scripts/see
 
 // ais-relay.cjs's UCDP writer (seedUcdpEvents/startUcdpSeedLoop) moved to the
 // standalone scripts/seed-ucdp-events.mjs in P14 Phase 2 (session 62 — see
-// PLATFORM_ARCHITECTURE.md). `src` is kept only for ucdpRelayDiscoverVersion —
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). `src` is kept only for ucdpRelayDiscoverVersion —
 // the separate on-demand /ucdp-events HTTP-proxy reader, which still lives in
 // ais-relay.cjs and was NOT touched by that move (it doesn't write to Redis).
 const src = readFileSync('scripts/ais-relay.cjs', 'utf8');
@@ -97,7 +97,7 @@ function ucdpRedisWriterPaths() {
 
 // Extract just main()'s body — the sole UCDP writer now that ais-relay.cjs's
 // seedUcdpEvents() moved out (P14 Phase 2, session 62 — see
-// PLATFORM_ARCHITECTURE.md) — for targeted assertions.
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md)) — for targeted assertions.
 const mainFnStart = standaloneSrc.indexOf('async function main() {');
 const mainFnBody = standaloneSrc.slice(mainFnStart);
 

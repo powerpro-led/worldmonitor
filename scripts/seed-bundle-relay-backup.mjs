@@ -12,7 +12,7 @@ await runBundle('relay-backup', [
   // which could never fit even a single real attempt. Raised session 37 after
   // confirming this bundle has no live Railway deployment yet (no maxBundleMs
   // budget conflict, no risk of colliding with a real container-kill ceiling)
-  // — see TASKS.md. The other 5 parallel sources in this seed are all much
+  // — see backlog doc-6 (was TASKS.md). The other 5 parallel sources in this seed are all much
   // faster and were never the bottleneck.
   { label: 'Global-Tenders', script: 'seed-global-tenders.mjs', seedMetaKey: 'economic:global-tenders', canonicalKey: 'economic:global-tenders:v1', intervalMs: HOUR, timeoutMs: 1_050_000 },
   { label: 'UCDP-Events', script: 'seed-ucdp-events.mjs', seedMetaKey: 'conflict:ucdp-events', intervalMs: 6 * HOUR, timeoutMs: 300_000 },

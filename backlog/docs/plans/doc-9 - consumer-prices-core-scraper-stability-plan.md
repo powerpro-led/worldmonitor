@@ -1,3 +1,16 @@
+---
+id: doc-9
+title: consumer-prices-core scraper stability plan
+type: specification
+created_date: '2026-12-18T12:35:00Z'
+updated_date: '2026-12-18T12:39:00Z'
+---
+> **Legacy document, moved here from `consumer-prices-core/plans/scraper-stability.md` on 2026-12-18** when Backlog.md was set up.
+> The content is unchanged except that references to other moved docs now name their backlog doc ids.
+> It has not been re-checked against the current code. Much of it describes the multi-tenant org
+> platform that decision-1 retires. Its open items have not yet been extracted into tasks; that is
+> tracked by the legacy-doc triage task (`backlog search "legacy process docs"`).
+
 # Consumer Prices Scraper Stability Plan (Rev 3 — Final)
 
 ## Problems being solved

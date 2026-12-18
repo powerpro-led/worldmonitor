@@ -31,7 +31,7 @@ services:
     # live via gcloud, or just assumed to work the same way).
     type: scheduler
   # scripts/ais-relay.cjs was a service here until 2026-09-18. Background
-  # (P14 Phase 2 tail, PLATFORM_ARCHITECTURE.md 2026-09-07): the relay holds
+  # (P14 Phase 2 tail, backlog doc-4 (was PLATFORM_ARCHITECTURE.md) 2026-09-07): the relay holds
   # the platform's only genuinely persistent connection (the aisstream.io
   # WebSocket), so it runs as ONE SHARED deploy rather than once per org —
   # deploy/shared/ais-ingest.yml + .github/workflows/deploy-ais-shared.yml.

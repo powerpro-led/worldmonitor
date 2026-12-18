@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { classifyKey, isMirroredKey, isAisResultsKey, AIS_RESULTS_KEYS } from '../scripts/shared/sync-domains.mjs';
 
-// Workstream 4 (PLATFORM_ARCHITECTURE.md P6): the old SYNC_PREFIXES allowlist
+// Workstream 4 (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P6): the old SYNC_PREFIXES allowlist
 // is gone. classifyKey() is default-allow with three states; isMirroredKey()
 // is the fast-path push gate == `classifyKey(key) === 'mirror'`.
 

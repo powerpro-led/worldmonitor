@@ -22,7 +22,7 @@ import { adaptVercelHandler } from './adapt-vercel-handler';
 import { startPipelineConfigHydration } from '../../server/_shared/pipeline-config-hydration';
 import mcpHandler from '../../api/mcp';
 
-// OQ-P7 (PLATFORM_ARCHITECTURE.md Workstream 5): every route below reads its
+// OQ-P7 (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) Workstream 5): every route below reads its
 // ~26 data-source keys via plain `process.env.<KEY>` — this is the org
 // admin's `pipeline_config` table copied into this process's env, refreshed
 // every 5 minutes, so a live admin-panel edit reaches this already-running

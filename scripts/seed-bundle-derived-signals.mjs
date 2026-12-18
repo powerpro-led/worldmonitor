@@ -6,7 +6,7 @@ await runBundle('derived-signals', [
   { label: 'Cross-Source-Signals', script: 'seed-cross-source-signals.mjs', seedMetaKey: 'intelligence:cross-source-signals', canonicalKey: 'intelligence:cross-source-signals:v1', intervalMs: 15 * MIN, timeoutMs: 120_000 },
   { label: 'Regional-Snapshots', script: 'seed-regional-snapshots.mjs', seedMetaKey: 'intelligence:regional-snapshots', intervalMs: 6 * HOUR, timeoutMs: 180_000 },
   // Added 2026-08-19 (session 26) -- was a standalone script registered in
-  // zero Railway services and zero bundles (TASKS.md's "orphaned crons" item
+  // zero Railway services and zero bundles (backlog doc-6 (was TASKS.md)'s "orphaned crons" item
   // 5), so api/health.js's 360min alarm on seed-meta:regulatory:actions was
   // silently unmeetable. Folded in here rather than given its own schedule:
   // reuses this bundle's existing 5min outer cron, 6 RSS feeds at 15s/feed

@@ -1423,7 +1423,7 @@ export class EventHandlerManager implements AppModule {
   setupLlmStatusIndicator(): void {
     // /api/llm-health exists in every sidecar-backed runtime (the comment on
     // the 404 branch below says so), not just Tauri — this gate predates the
-    // VS Code operator backend (PLATFORM_ARCHITECTURE.md) as a second one.
+    // VS Code operator backend (backlog doc-4 (was PLATFORM_ARCHITECTURE.md)) as a second one.
     // Widened rather than narrowed: `isDesktopRuntime()` alone silently
     // dropped the ONE runtime (the embed) where the OQ-P5 hard-disable most
     // needs a visible, discoverable signal (Workstream 3 Part C).

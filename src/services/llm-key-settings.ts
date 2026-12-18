@@ -1,5 +1,5 @@
 /**
- * Per-operator LLM-key settings tab content (PLATFORM_ARCHITECTURE.md
+ * Per-operator LLM-key settings tab content (backlog doc-4 (was PLATFORM_ARCHITECTURE.md)
  * Workstream 3 Parts B/C, OQ-P4/P5). Only meaningful in the VS Code embed —
  * the sidecar-backed operator local backend — where the Tauri desktop app's
  * `runtime-config`/`settingsManager` (keychain-backed) path does not apply.

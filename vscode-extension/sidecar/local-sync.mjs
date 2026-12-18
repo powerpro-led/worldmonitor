@@ -29,7 +29,7 @@
  *     reason.
  *
  * Domain scope is a DENYLIST now, not the old SYNC_PREFIXES allowlist
- * (platform pivot, Workstream 4 / PLATFORM_ARCHITECTURE.md P6). This scan
+ * (platform pivot, Workstream 4 / backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P6). This scan
  * walks the WHOLE keyspace (`SCAN MATCH *`) and mirrors every key that
  * scripts/shared/sync-domains.mjs's classifyKey() does not mark 'deny' —
  * so a freshly-seeded domain lands in the mirror with zero change here.

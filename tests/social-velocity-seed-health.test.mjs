@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 
 // The Social Velocity seed loop moved out of scripts/ais-relay.cjs into the
 // hand-rolled scripts/seed-social-velocity.mjs (P14 Phase 2, session 63 — see
-// PLATFORM_ARCHITECTURE.md). It stayed hand-rolled precisely to keep the
+// backlog doc-4 (was PLATFORM_ARCHITECTURE.md)). It stayed hand-rolled precisely to keep the
 // behaviour these tests pin: a bespoke seed-meta shape (status: 'ok' | 'error'
 // + errorReason) that api/health.js's classifyKey reads to raise SEED_ERROR
 // immediately on a Reddit fetch failure, and a healthy-meta write that only

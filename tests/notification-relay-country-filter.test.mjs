@@ -318,7 +318,7 @@ describe('ais-relay country-specific notification publishers — source-grep con
     );
     // UCDP and NWS weather were moved out of ais-relay.cjs to standalone
     // scripts/seed-ucdp-events.mjs / scripts/seed-weather-alerts.mjs in P14
-    // Phase 2 (session 62 — see PLATFORM_ARCHITECTURE.md); their
+    // Phase 2 (session 62 — see backlog doc-4 (was PLATFORM_ARCHITECTURE.md)); their
     // countryCode contract is asserted in the two `it` blocks below against
     // the new source files, same pattern as the cyber_threat note this
     // comment used to carry.
@@ -341,7 +341,7 @@ describe('ais-relay country-specific notification publishers — source-grep con
   });
 
   // cyber_threat notifications were removed from ais-relay.cjs in session 61
-  // (PLATFORM_ARCHITECTURE.md P14 Phase 2) — seedCyberThreats was dead code,
+  // (backlog doc-4 (was PLATFORM_ARCHITECTURE.md) P14 Phase 2) — seedCyberThreats was dead code,
   // never invoked (a comment at the old call site said so: the standalone
   // scripts/seed-cyber-threats.mjs cron handles cyber threats instead), so
   // this publisher never actually ran in production and had no live
